@@ -1,0 +1,1066 @@
+2026-12-23 10:07:13,070 TAN-PR INFO: Using 1 GPUs
+2026-12-23 10:07:13,071 TAN-PR INFO: Namespace(local_rank=0
+ name='TAN-PR-legacy-stop_words-MLM'
+ output_dir='./logs/ICFG-PEDES/20261223_100713_TAN-PR-legacy-stop_words-MLM'
+ finetune='xxx/best0.pth'
+ log_period=100
+ eval_period=1
+ val_dataset='test'
+ resume=False
+ resume_ckpt_file=''
+ pretrain_choice='ViT-B/16'
+ temperature=0.02
+ img_aug=True
+ embed_dim=512
+ e_l=20
+ margin=0.3
+ cmt_depth=4
+ masked_token_rate=0.8
+ masked_token_unchanged_rate=0.1
+ lr_factor=5.0
+ MLM=True
+ loss_names='itc+cdm+chm+dyn'
+ dyn_mode='legacy'
+ dyn_clean_caption=False
+ dyn_filter='stop_words'
+ dyn_vocab_size=49408
+ dyn_objective='fusion'
+ dyn_weight=0.333333
+ dyn_global_weight=1.0
+ dyn_local_weight=0.5
+ id_loss_weight=1.0
+ img_size=(384
+ 128)
+ stride_size=16
+ text_length=77
+ vocab_size=49408
+ optimizer='Adam'
+ lr=1e-05
+ bias_lr_factor=2.0
+ weight_decay=4e-05
+ weight_decay_bias=0.0
+ alpha=0.9
+ beta=0.999
+ num_epoch=60
+ milestones=(20
+ 50)
+ gamma=0.1
+ warmup_factor=0.1
+ warmup_epochs=5
+ warmup_method='linear'
+ lrscheduler='cosine'
+ target_lr=0
+ power=0.9
+ dataset_name='ICFG-PEDES'
+ visual_pair_filter=False
+ sampler='random'
+ num_instance=4
+ root_dir='xxx'
+ batch_size=64
+ test_batch_size=512
+ num_workers=8
+ training=True
+ distributed=False)
+2026-12-23 10:07:13,152 TAN-PR INFO: Code snapshot saved to ./logs/ICFG-PEDES/20261223_100713_TAN-PR-legacy-stop_words-MLM/code
+2026-12-23 10:07:13,960 TAN-PR.dataset INFO: => ICFG-PEDES Images and Captions are loaded
+2026-12-23 10:07:13,960 TAN-PR.dataset INFO: ICFGPEDES Dataset statistics:
+2026-12-23 10:07:13,961 TAN-PR.dataset INFO: 
++--------+------+--------+----------+
+| subset | ids  | images | captions |
++--------+------+--------+----------+
+| train  | 3102 | 34674  |  34674   |
+|  test  | 1000 | 19848  |  19848   |
+|  val   |  0   |   0    |    0     |
++--------+------+--------+----------+
+2026-12-23 10:07:14,061 TAN-PR.dataset INFO: using random sampler
+2026-12-23 10:07:14,200 TAN-PR INFO: Loading xxx/best0.pth
+2026-12-23 10:07:15,757 TAN-PR.model INFO: Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+2026-12-23 10:07:18,378 TAN-PR INFO: DYN output classes: 49408, CLIP vocabulary: 49408
+2026-12-23 10:07:18,391 TAN-PR INFO: Total params: 175M
+2026-12-23 10:07:19,077 TAN-PR.train INFO: start training
+2026-12-23 10:11:19,630 TAN-PR.train INFO: ==> Statistics for epoch [1]: 2963 image clusters
+2026-12-23 10:11:53,255 TAN-PR.train INFO: Epoch[1] Iteration[100/542], loss: 18.3421, cdm_loss: 13.1152, itc_loss: 1.6340, dyn_loss: 3.5930, Base Lr: 1.00e-06
+2026-12-23 10:12:22,876 TAN-PR.train INFO: Epoch[1] Iteration[200/542], loss: 17.4539, cdm_loss: 12.3898, itc_loss: 1.4889, dyn_loss: 3.5753, Base Lr: 1.00e-06
+2026-12-23 10:12:52,493 TAN-PR.train INFO: Epoch[1] Iteration[300/542], loss: 16.9029, cdm_loss: 11.9372, itc_loss: 1.4070, dyn_loss: 3.5587, Base Lr: 1.00e-06
+2026-12-23 10:13:22,163 TAN-PR.train INFO: Epoch[1] Iteration[400/542], loss: 16.5361, cdm_loss: 11.6348, itc_loss: 1.3582, dyn_loss: 3.5431, Base Lr: 1.00e-06
+2026-12-23 10:13:51,813 TAN-PR.train INFO: Epoch[1] Iteration[500/542], loss: 16.2179, cdm_loss: 11.3660, itc_loss: 1.3240, dyn_loss: 3.5279, Base Lr: 1.00e-06
+2026-12-23 10:14:04,421 TAN-PR.train INFO: Epoch 1 done. Time per batch: 0.304[s] Speed: 210.5[samples/s]
+2026-12-23 10:14:14,352 TAN-PR.train INFO: Evaluating test at epoch 1
+2026-12-23 10:15:07,895 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 46.398 | 65.145 | 73.131 | 27.313 | 4.035 |
+| best (epoch 1) | 46.398 | 65.145 | 73.131 | 27.313 | 4.035 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:19:18,676 TAN-PR.train INFO: ==> Statistics for epoch [2]: 3178 image clusters
+2026-12-23 10:19:50,324 TAN-PR.train INFO: Epoch[2] Iteration[100/542], loss: 13.7090, cdm_loss: 9.3260, itc_loss: 1.0076, dyn_loss: 3.3753, Base Lr: 2.80e-06
+2026-12-23 10:20:20,066 TAN-PR.train INFO: Epoch[2] Iteration[200/542], loss: 13.1699, cdm_loss: 8.9015, itc_loss: 0.9609, dyn_loss: 3.3076, Base Lr: 2.80e-06
+2026-12-23 10:20:49,961 TAN-PR.train INFO: Epoch[2] Iteration[300/542], loss: 12.8037, cdm_loss: 8.6342, itc_loss: 0.9341, dyn_loss: 3.2354, Base Lr: 2.80e-06
+2026-12-23 10:21:19,668 TAN-PR.train INFO: Epoch[2] Iteration[400/542], loss: 12.3926, cdm_loss: 8.3345, itc_loss: 0.8962, dyn_loss: 3.1618, Base Lr: 2.80e-06
+2026-12-23 10:21:49,435 TAN-PR.train INFO: Epoch[2] Iteration[500/542], loss: 12.0945, cdm_loss: 8.1317, itc_loss: 0.8711, dyn_loss: 3.0917, Base Lr: 2.80e-06
+2026-12-23 10:22:02,045 TAN-PR.train INFO: Epoch 2 done. Time per batch: 0.301[s] Speed: 212.3[samples/s]
+2026-12-23 10:22:08,717 TAN-PR.train INFO: Evaluating test at epoch 2
+2026-12-23 10:23:01,365 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 54.998 | 72.909 | 79.585 | 33.133 | 5.941 |
+| best (epoch 2) | 54.998 | 72.909 | 79.585 | 33.133 | 5.941 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:24:39,129 TAN-PR.train INFO: ==> Statistics for epoch [3]: 3412 image clusters
+2026-12-23 10:24:55,423 TAN-PR.train INFO: Epoch[3] Iteration[100/542], loss: 9.8185, cdm_loss: 6.5931, itc_loss: 0.6695, dyn_loss: 2.5559, Base Lr: 4.60e-06
+2026-12-23 10:25:22,921 TAN-PR.train INFO: Epoch[3] Iteration[200/542], loss: 9.5693, cdm_loss: 6.4802, itc_loss: 0.6578, dyn_loss: 2.4313, Base Lr: 4.60e-06
+2026-12-23 10:25:50,742 TAN-PR.train INFO: Epoch[3] Iteration[300/542], loss: 9.5283, cdm_loss: 6.5319, itc_loss: 0.6677, dyn_loss: 2.3287, Base Lr: 4.60e-06
+2026-12-23 10:26:18,644 TAN-PR.train INFO: Epoch[3] Iteration[400/542], loss: 9.2926, cdm_loss: 6.3971, itc_loss: 0.6525, dyn_loss: 2.2430, Base Lr: 4.60e-06
+2026-12-23 10:26:46,525 TAN-PR.train INFO: Epoch[3] Iteration[500/542], loss: 9.0404, cdm_loss: 6.2304, itc_loss: 0.6372, dyn_loss: 2.1728, Base Lr: 4.60e-06
+2026-12-23 10:26:58,321 TAN-PR.train INFO: Epoch 3 done. Time per batch: 0.257[s] Speed: 249.2[samples/s]
+2026-12-23 10:26:59,491 TAN-PR.train INFO: Evaluating test at epoch 3
+2026-12-23 10:27:51,642 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 58.888 | 75.982 | 82.129 | 35.610 | 6.765 |
+| best (epoch 3) | 58.888 | 75.982 | 82.129 | 35.610 | 6.765 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:29:28,775 TAN-PR.train INFO: ==> Statistics for epoch [4]: 3479 image clusters
+2026-12-23 10:29:47,635 TAN-PR.train INFO: Epoch[4] Iteration[100/542], loss: 7.6642, cdm_loss: 5.3389, itc_loss: 0.5207, dyn_loss: 1.8045, Base Lr: 6.40e-06
+2026-12-23 10:30:04,929 TAN-PR.train INFO: Epoch[4] Iteration[200/542], loss: 7.8654, cdm_loss: 5.5231, itc_loss: 0.5705, dyn_loss: 1.7719, Base Lr: 6.40e-06
+2026-12-23 10:30:20,543 TAN-PR.train INFO: Epoch[4] Iteration[300/542], loss: 7.7545, cdm_loss: 5.4519, itc_loss: 0.5641, dyn_loss: 1.7385, Base Lr: 6.40e-06
+2026-12-23 10:30:46,496 TAN-PR.train INFO: Epoch[4] Iteration[400/542], loss: 7.7506, cdm_loss: 5.4684, itc_loss: 0.5720, dyn_loss: 1.7102, Base Lr: 6.40e-06
+2026-12-23 10:31:14,570 TAN-PR.train INFO: Epoch[4] Iteration[500/542], loss: 7.6501, cdm_loss: 5.3949, itc_loss: 0.5645, dyn_loss: 1.6906, Base Lr: 6.40e-06
+2026-12-23 10:31:26,539 TAN-PR.train INFO: Epoch 4 done. Time per batch: 0.217[s] Speed: 294.6[samples/s]
+2026-12-23 10:31:27,613 TAN-PR.train INFO: Evaluating test at epoch 4
+2026-12-23 10:32:21,016 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 60.812 | 77.706 | 83.484 | 36.287 | 6.789 |
+| best (epoch 4) | 60.812 | 77.706 | 83.484 | 36.287 | 6.789 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:35:05,588 TAN-PR.train INFO: ==> Statistics for epoch [5]: 3548 image clusters
+2026-12-23 10:35:27,850 TAN-PR.train INFO: Epoch[5] Iteration[100/542], loss: 6.8454, cdm_loss: 4.7438, itc_loss: 0.5129, dyn_loss: 1.5887, Base Lr: 8.20e-06
+2026-12-23 10:35:51,076 TAN-PR.train INFO: Epoch[5] Iteration[200/542], loss: 6.8422, cdm_loss: 4.7624, itc_loss: 0.5074, dyn_loss: 1.5724, Base Lr: 8.20e-06
+2026-12-23 10:36:19,650 TAN-PR.train INFO: Epoch[5] Iteration[300/542], loss: 6.8639, cdm_loss: 4.7909, itc_loss: 0.5077, dyn_loss: 1.5653, Base Lr: 8.20e-06
+2026-12-23 10:36:38,139 TAN-PR.train INFO: Epoch[5] Iteration[400/542], loss: 6.8435, cdm_loss: 4.7830, itc_loss: 0.5033, dyn_loss: 1.5572, Base Lr: 8.20e-06
+2026-12-23 10:36:53,113 TAN-PR.train INFO: Epoch[5] Iteration[500/542], loss: 6.8692, cdm_loss: 4.8101, itc_loss: 0.5090, dyn_loss: 1.5501, Base Lr: 8.20e-06
+2026-12-23 10:37:01,217 TAN-PR.train INFO: Epoch 5 done. Time per batch: 0.213[s] Speed: 300.0[samples/s]
+2026-12-23 10:37:02,640 TAN-PR.train INFO: Evaluating test at epoch 5
+2026-12-23 10:37:47,257 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 60.208 | 77.716 | 83.681 | 36.303 | 7.302 |
+| best (epoch 4) | 60.812 | 77.706 | 83.484 | 36.287 | 6.789 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:41:36,892 TAN-PR.train INFO: ==> Statistics for epoch [6]: 3556 image clusters
+2026-12-23 10:41:54,041 TAN-PR.train INFO: Epoch[6] Iteration[100/542], loss: 6.2727, cdm_loss: 4.3651, itc_loss: 0.4409, dyn_loss: 1.4667, Base Lr: 1.00e-05
+2026-12-23 10:42:14,834 TAN-PR.train INFO: Epoch[6] Iteration[200/542], loss: 6.4702, cdm_loss: 4.5285, itc_loss: 0.4644, dyn_loss: 1.4774, Base Lr: 1.00e-05
+2026-12-23 10:42:37,754 TAN-PR.train INFO: Epoch[6] Iteration[300/542], loss: 6.5707, cdm_loss: 4.6159, itc_loss: 0.4765, dyn_loss: 1.4784, Base Lr: 1.00e-05
+2026-12-23 10:43:06,658 TAN-PR.train INFO: Epoch[6] Iteration[400/542], loss: 6.5890, cdm_loss: 4.6244, itc_loss: 0.4818, dyn_loss: 1.4828, Base Lr: 1.00e-05
+2026-12-23 10:43:26,087 TAN-PR.train INFO: Epoch[6] Iteration[500/542], loss: 6.6307, cdm_loss: 4.6541, itc_loss: 0.4907, dyn_loss: 1.4859, Base Lr: 1.00e-05
+2026-12-23 10:43:32,271 TAN-PR.train INFO: Epoch 6 done. Time per batch: 0.213[s] Speed: 300.6[samples/s]
+2026-12-23 10:43:33,652 TAN-PR.train INFO: Evaluating test at epoch 6
+2026-12-23 10:44:14,466 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 60.132 | 77.534 | 83.767 | 35.547 | 6.996 |
+| best (epoch 4) | 60.812 | 77.706 | 83.484 | 36.287 | 6.789 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:45:38,496 TAN-PR.train INFO: ==> Statistics for epoch [7]: 3522 image clusters
+2026-12-23 10:45:54,387 TAN-PR.train INFO: Epoch[7] Iteration[100/542], loss: 5.8140, cdm_loss: 3.9322, itc_loss: 0.4080, dyn_loss: 1.4737, Base Lr: 9.99e-06
+2026-12-23 10:46:08,748 TAN-PR.train INFO: Epoch[7] Iteration[200/542], loss: 5.9197, cdm_loss: 4.0372, itc_loss: 0.4270, dyn_loss: 1.4555, Base Lr: 9.99e-06
+2026-12-23 10:46:23,115 TAN-PR.train INFO: Epoch[7] Iteration[300/542], loss: 5.9572, cdm_loss: 4.0812, itc_loss: 0.4321, dyn_loss: 1.4439, Base Lr: 9.99e-06
+2026-12-23 10:46:37,505 TAN-PR.train INFO: Epoch[7] Iteration[400/542], loss: 5.9005, cdm_loss: 4.0451, itc_loss: 0.4210, dyn_loss: 1.4344, Base Lr: 9.99e-06
+2026-12-23 10:46:51,861 TAN-PR.train INFO: Epoch[7] Iteration[500/542], loss: 5.9084, cdm_loss: 4.0583, itc_loss: 0.4274, dyn_loss: 1.4227, Base Lr: 9.99e-06
+2026-12-23 10:46:58,063 TAN-PR.train INFO: Epoch 7 done. Time per batch: 0.147[s] Speed: 436.0[samples/s]
+2026-12-23 10:46:59,136 TAN-PR.train INFO: Evaluating test at epoch 7
+2026-12-23 10:47:40,602 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 62.021 | 78.225 | 83.872 | 37.130 | 7.082 |
+| best (epoch 7) | 62.021 | 78.225 | 83.872 | 37.130 | 7.082 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:49:04,242 TAN-PR.train INFO: ==> Statistics for epoch [8]: 3594 image clusters
+2026-12-23 10:49:20,258 TAN-PR.train INFO: Epoch[8] Iteration[100/542], loss: 5.3512, cdm_loss: 3.5984, itc_loss: 0.3710, dyn_loss: 1.3817, Base Lr: 9.97e-06
+2026-12-23 10:49:34,813 TAN-PR.train INFO: Epoch[8] Iteration[200/542], loss: 5.3646, cdm_loss: 3.6224, itc_loss: 0.3730, dyn_loss: 1.3692, Base Lr: 9.97e-06
+2026-12-23 10:49:49,332 TAN-PR.train INFO: Epoch[8] Iteration[300/542], loss: 5.4407, cdm_loss: 3.6863, itc_loss: 0.3816, dyn_loss: 1.3728, Base Lr: 9.97e-06
+2026-12-23 10:50:03,754 TAN-PR.train INFO: Epoch[8] Iteration[400/542], loss: 5.4352, cdm_loss: 3.6868, itc_loss: 0.3793, dyn_loss: 1.3691, Base Lr: 9.97e-06
+2026-12-23 10:50:18,167 TAN-PR.train INFO: Epoch[8] Iteration[500/542], loss: 5.4750, cdm_loss: 3.7167, itc_loss: 0.3851, dyn_loss: 1.3732, Base Lr: 9.97e-06
+2026-12-23 10:50:24,422 TAN-PR.train INFO: Epoch 8 done. Time per batch: 0.148[s] Speed: 432.6[samples/s]
+2026-12-23 10:50:26,045 TAN-PR.train INFO: Evaluating test at epoch 8
+2026-12-23 10:51:08,069 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 61.754 | 78.245 | 84.190 | 37.083 | 7.662 |
+| best (epoch 7) | 62.021 | 78.225 | 83.872 | 37.130 | 7.082 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:52:29,718 TAN-PR.train INFO: ==> Statistics for epoch [9]: 3560 image clusters
+2026-12-23 10:52:45,667 TAN-PR.train INFO: Epoch[9] Iteration[100/542], loss: 5.0252, cdm_loss: 3.3492, itc_loss: 0.3433, dyn_loss: 1.3328, Base Lr: 9.93e-06
+2026-12-23 10:53:00,049 TAN-PR.train INFO: Epoch[9] Iteration[200/542], loss: 5.0449, cdm_loss: 3.3633, itc_loss: 0.3446, dyn_loss: 1.3370, Base Lr: 9.93e-06
+2026-12-23 10:53:14,363 TAN-PR.train INFO: Epoch[9] Iteration[300/542], loss: 5.0296, cdm_loss: 3.3506, itc_loss: 0.3409, dyn_loss: 1.3381, Base Lr: 9.93e-06
+2026-12-23 10:53:28,767 TAN-PR.train INFO: Epoch[9] Iteration[400/542], loss: 5.0337, cdm_loss: 3.3548, itc_loss: 0.3414, dyn_loss: 1.3374, Base Lr: 9.93e-06
+2026-12-23 10:53:43,100 TAN-PR.train INFO: Epoch[9] Iteration[500/542], loss: 5.0262, cdm_loss: 3.3463, itc_loss: 0.3404, dyn_loss: 1.3396, Base Lr: 9.93e-06
+2026-12-23 10:53:49,280 TAN-PR.train INFO: Epoch 9 done. Time per batch: 0.147[s] Speed: 436.0[samples/s]
+2026-12-23 10:53:50,463 TAN-PR.train INFO: Evaluating test at epoch 9
+2026-12-23 10:54:31,690 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 61.961 | 79.116 | 84.689 | 36.645 | 7.494 |
+| best (epoch 7) | 62.021 | 78.225 | 83.872 | 37.130 | 7.082 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:55:56,427 TAN-PR.train INFO: ==> Statistics for epoch [10]: 3547 image clusters
+2026-12-23 10:56:12,358 TAN-PR.train INFO: Epoch[10] Iteration[100/542], loss: 4.7472, cdm_loss: 3.1192, itc_loss: 0.3157, dyn_loss: 1.3122, Base Lr: 9.87e-06
+2026-12-23 10:56:26,728 TAN-PR.train INFO: Epoch[10] Iteration[200/542], loss: 4.6719, cdm_loss: 3.0489, itc_loss: 0.3071, dyn_loss: 1.3159, Base Lr: 9.87e-06
+2026-12-23 10:56:41,120 TAN-PR.train INFO: Epoch[10] Iteration[300/542], loss: 4.7455, cdm_loss: 3.1108, itc_loss: 0.3143, dyn_loss: 1.3204, Base Lr: 9.87e-06
+2026-12-23 10:56:55,226 TAN-PR.train INFO: Epoch[10] Iteration[400/542], loss: 4.8489, cdm_loss: 3.2018, itc_loss: 0.3240, dyn_loss: 1.3231, Base Lr: 9.87e-06
+2026-12-23 10:57:09,464 TAN-PR.train INFO: Epoch[10] Iteration[500/542], loss: 4.8668, cdm_loss: 3.2150, itc_loss: 0.3270, dyn_loss: 1.3249, Base Lr: 9.87e-06
+2026-12-23 10:57:15,619 TAN-PR.train INFO: Epoch 10 done. Time per batch: 0.146[s] Speed: 438.0[samples/s]
+2026-12-23 10:57:16,866 TAN-PR.train INFO: Evaluating test at epoch 10
+2026-12-23 10:57:57,866 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 61.089 | 78.678 | 84.512 | 36.608 | 7.414 |
+| best (epoch 7) | 62.021 | 78.225 | 83.872 | 37.130 | 7.082 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 10:59:21,465 TAN-PR.train INFO: ==> Statistics for epoch [11]: 3581 image clusters
+2026-12-23 10:59:37,272 TAN-PR.train INFO: Epoch[11] Iteration[100/542], loss: 4.5110, cdm_loss: 2.8962, itc_loss: 0.2926, dyn_loss: 1.3222, Base Lr: 9.80e-06
+2026-12-23 10:59:51,871 TAN-PR.train INFO: Epoch[11] Iteration[200/542], loss: 4.5375, cdm_loss: 2.9106, itc_loss: 0.2980, dyn_loss: 1.3289, Base Lr: 9.80e-06
+2026-12-23 11:00:06,456 TAN-PR.train INFO: Epoch[11] Iteration[300/542], loss: 4.5755, cdm_loss: 2.9528, itc_loss: 0.2998, dyn_loss: 1.3229, Base Lr: 9.80e-06
+2026-12-23 11:00:20,853 TAN-PR.train INFO: Epoch[11] Iteration[400/542], loss: 4.5935, cdm_loss: 2.9699, itc_loss: 0.2995, dyn_loss: 1.3241, Base Lr: 9.80e-06
+2026-12-23 11:00:35,758 TAN-PR.train INFO: Epoch[11] Iteration[500/542], loss: 4.5945, cdm_loss: 2.9698, itc_loss: 0.2984, dyn_loss: 1.3263, Base Lr: 9.80e-06
+2026-12-23 11:00:41,915 TAN-PR.train INFO: Epoch 11 done. Time per batch: 0.148[s] Speed: 431.2[samples/s]
+2026-12-23 11:00:43,677 TAN-PR.train INFO: Evaluating test at epoch 11
+2026-12-23 11:01:24,770 TAN-PR.eval INFO: 
++----------------+--------+--------+--------+--------+-------+
+|      task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++----------------+--------+--------+--------+--------+-------+
+|      t2i       | 61.911 | 79.005 | 84.784 | 36.985 | 7.463 |
+| best (epoch 7) | 62.021 | 78.225 | 83.872 | 37.130 | 7.082 |
++----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:02:48,244 TAN-PR.train INFO: ==> Statistics for epoch [12]: 3601 image clusters
+2026-12-23 11:03:04,176 TAN-PR.train INFO: Epoch[12] Iteration[100/542], loss: 4.1999, cdm_loss: 2.6328, itc_loss: 0.2533, dyn_loss: 1.3139, Base Lr: 9.71e-06
+2026-12-23 11:03:18,353 TAN-PR.train INFO: Epoch[12] Iteration[200/542], loss: 4.2226, cdm_loss: 2.6545, itc_loss: 0.2523, dyn_loss: 1.3158, Base Lr: 9.71e-06
+2026-12-23 11:03:32,551 TAN-PR.train INFO: Epoch[12] Iteration[300/542], loss: 4.3262, cdm_loss: 2.7476, itc_loss: 0.2684, dyn_loss: 1.3102, Base Lr: 9.71e-06
+2026-12-23 11:03:46,639 TAN-PR.train INFO: Epoch[12] Iteration[400/542], loss: 4.3274, cdm_loss: 2.7474, itc_loss: 0.2689, dyn_loss: 1.3112, Base Lr: 9.71e-06
+2026-12-23 11:04:00,888 TAN-PR.train INFO: Epoch[12] Iteration[500/542], loss: 4.3578, cdm_loss: 2.7733, itc_loss: 0.2738, dyn_loss: 1.3107, Base Lr: 9.71e-06
+2026-12-23 11:04:07,093 TAN-PR.train INFO: Epoch 12 done. Time per batch: 0.145[s] Speed: 439.9[samples/s]
+2026-12-23 11:04:08,396 TAN-PR.train INFO: Evaluating test at epoch 12
+2026-12-23 11:04:48,947 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 62.893 | 79.575 | 85.283 | 37.591 | 7.598 |
+| best (epoch 12) | 62.893 | 79.575 | 85.283 | 37.591 | 7.598 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:06:12,628 TAN-PR.train INFO: ==> Statistics for epoch [13]: 3602 image clusters
+2026-12-23 11:06:28,851 TAN-PR.train INFO: Epoch[13] Iteration[100/542], loss: 4.1051, cdm_loss: 2.5668, itc_loss: 0.2485, dyn_loss: 1.2898, Base Lr: 9.61e-06
+2026-12-23 11:06:43,020 TAN-PR.train INFO: Epoch[13] Iteration[200/542], loss: 4.1215, cdm_loss: 2.5763, itc_loss: 0.2513, dyn_loss: 1.2940, Base Lr: 9.61e-06
+2026-12-23 11:06:57,167 TAN-PR.train INFO: Epoch[13] Iteration[300/542], loss: 4.1128, cdm_loss: 2.5702, itc_loss: 0.2516, dyn_loss: 1.2910, Base Lr: 9.61e-06
+2026-12-23 11:07:11,484 TAN-PR.train INFO: Epoch[13] Iteration[400/542], loss: 4.1247, cdm_loss: 2.5770, itc_loss: 0.2555, dyn_loss: 1.2922, Base Lr: 9.61e-06
+2026-12-23 11:07:25,562 TAN-PR.train INFO: Epoch[13] Iteration[500/542], loss: 4.1835, cdm_loss: 2.6258, itc_loss: 0.2630, dyn_loss: 1.2947, Base Lr: 9.61e-06
+2026-12-23 11:07:31,733 TAN-PR.train INFO: Epoch 13 done. Time per batch: 0.146[s] Speed: 438.5[samples/s]
+2026-12-23 11:07:32,795 TAN-PR.train INFO: Evaluating test at epoch 13
+2026-12-23 11:08:14,726 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 62.273 | 79.323 | 84.991 | 37.675 | 8.174 |
+| best (epoch 12) | 62.893 | 79.575 | 85.283 | 37.591 | 7.598 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:09:38,194 TAN-PR.train INFO: ==> Statistics for epoch [14]: 3654 image clusters
+2026-12-23 11:10:09,290 TAN-PR.train INFO: Epoch[14] Iteration[100/542], loss: 3.7554, cdm_loss: 2.2569, itc_loss: 0.1982, dyn_loss: 1.3002, Base Lr: 9.49e-06
+2026-12-23 11:10:38,904 TAN-PR.train INFO: Epoch[14] Iteration[200/542], loss: 3.8843, cdm_loss: 2.3603, itc_loss: 0.2159, dyn_loss: 1.3080, Base Lr: 9.49e-06
+2026-12-23 11:11:08,518 TAN-PR.train INFO: Epoch[14] Iteration[300/542], loss: 3.9949, cdm_loss: 2.4477, itc_loss: 0.2315, dyn_loss: 1.3158, Base Lr: 9.49e-06
+2026-12-23 11:11:38,075 TAN-PR.train INFO: Epoch[14] Iteration[400/542], loss: 3.9789, cdm_loss: 2.4271, itc_loss: 0.2351, dyn_loss: 1.3167, Base Lr: 9.49e-06
+2026-12-23 11:12:07,661 TAN-PR.train INFO: Epoch[14] Iteration[500/542], loss: 4.0007, cdm_loss: 2.4477, itc_loss: 0.2365, dyn_loss: 1.3164, Base Lr: 9.49e-06
+2026-12-23 11:12:20,242 TAN-PR.train INFO: Epoch 14 done. Time per batch: 0.299[s] Speed: 214.1[samples/s]
+2026-12-23 11:12:21,291 TAN-PR.train INFO: Evaluating test at epoch 14
+2026-12-23 11:13:17,530 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 62.490 | 79.338 | 84.789 | 37.796 | 7.695 |
+| best (epoch 12) | 62.893 | 79.575 | 85.283 | 37.591 | 7.598 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:17:24,890 TAN-PR.train INFO: ==> Statistics for epoch [15]: 3650 image clusters
+2026-12-23 11:17:56,211 TAN-PR.train INFO: Epoch[15] Iteration[100/542], loss: 3.9262, cdm_loss: 2.3895, itc_loss: 0.2236, dyn_loss: 1.3131, Base Lr: 9.35e-06
+2026-12-23 11:18:25,738 TAN-PR.train INFO: Epoch[15] Iteration[200/542], loss: 3.8698, cdm_loss: 2.3479, itc_loss: 0.2268, dyn_loss: 1.2950, Base Lr: 9.35e-06
+2026-12-23 11:18:55,280 TAN-PR.train INFO: Epoch[15] Iteration[300/542], loss: 3.8668, cdm_loss: 2.3502, itc_loss: 0.2256, dyn_loss: 1.2909, Base Lr: 9.35e-06
+2026-12-23 11:19:24,814 TAN-PR.train INFO: Epoch[15] Iteration[400/542], loss: 3.8262, cdm_loss: 2.3152, itc_loss: 0.2243, dyn_loss: 1.2868, Base Lr: 9.35e-06
+2026-12-23 11:19:54,304 TAN-PR.train INFO: Epoch[15] Iteration[500/542], loss: 3.8364, cdm_loss: 2.3246, itc_loss: 0.2252, dyn_loss: 1.2866, Base Lr: 9.35e-06
+2026-12-23 11:20:06,830 TAN-PR.train INFO: Epoch 15 done. Time per batch: 0.299[s] Speed: 214.2[samples/s]
+2026-12-23 11:20:07,886 TAN-PR.train INFO: Evaluating test at epoch 15
+2026-12-23 11:21:02,288 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 61.820 | 78.890 | 84.880 | 37.056 | 7.290 |
+| best (epoch 12) | 62.893 | 79.575 | 85.283 | 37.591 | 7.598 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:24:09,883 TAN-PR.train INFO: ==> Statistics for epoch [16]: 3608 image clusters
+2026-12-23 11:24:39,315 TAN-PR.train INFO: Epoch[16] Iteration[100/542], loss: 3.7253, cdm_loss: 2.2191, itc_loss: 0.2155, dyn_loss: 1.2906, Base Lr: 9.21e-06
+2026-12-23 11:25:07,274 TAN-PR.train INFO: Epoch[16] Iteration[200/542], loss: 3.6848, cdm_loss: 2.1864, itc_loss: 0.2132, dyn_loss: 1.2853, Base Lr: 9.21e-06
+2026-12-23 11:25:35,081 TAN-PR.train INFO: Epoch[16] Iteration[300/542], loss: 3.6537, cdm_loss: 2.1619, itc_loss: 0.2072, dyn_loss: 1.2846, Base Lr: 9.21e-06
+2026-12-23 11:26:03,021 TAN-PR.train INFO: Epoch[16] Iteration[400/542], loss: 3.6732, cdm_loss: 2.1866, itc_loss: 0.2047, dyn_loss: 1.2818, Base Lr: 9.21e-06
+2026-12-23 11:26:30,962 TAN-PR.train INFO: Epoch[16] Iteration[500/542], loss: 3.7181, cdm_loss: 2.2316, itc_loss: 0.2093, dyn_loss: 1.2772, Base Lr: 9.21e-06
+2026-12-23 11:26:42,838 TAN-PR.train INFO: Epoch 16 done. Time per batch: 0.282[s] Speed: 226.8[samples/s]
+2026-12-23 11:26:44,012 TAN-PR.train INFO: Evaluating test at epoch 16
+2026-12-23 11:27:36,359 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 62.838 | 79.529 | 85.439 | 37.938 | 8.180 |
+| best (epoch 12) | 62.893 | 79.575 | 85.283 | 37.591 | 7.598 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:29:13,486 TAN-PR.train INFO: ==> Statistics for epoch [17]: 3584 image clusters
+2026-12-23 11:29:29,463 TAN-PR.train INFO: Epoch[17] Iteration[100/542], loss: 3.6449, cdm_loss: 2.1861, itc_loss: 0.1974, dyn_loss: 1.2614, Base Lr: 9.05e-06
+2026-12-23 11:29:43,792 TAN-PR.train INFO: Epoch[17] Iteration[200/542], loss: 3.5998, cdm_loss: 2.1337, itc_loss: 0.2015, dyn_loss: 1.2646, Base Lr: 9.05e-06
+2026-12-23 11:29:57,951 TAN-PR.train INFO: Epoch[17] Iteration[300/542], loss: 3.5448, cdm_loss: 2.0817, itc_loss: 0.1975, dyn_loss: 1.2656, Base Lr: 9.05e-06
+2026-12-23 11:30:19,326 TAN-PR.train INFO: Epoch[17] Iteration[400/542], loss: 3.5328, cdm_loss: 2.0708, itc_loss: 0.1952, dyn_loss: 1.2668, Base Lr: 9.05e-06
+2026-12-23 11:30:47,994 TAN-PR.train INFO: Epoch[17] Iteration[500/542], loss: 3.5861, cdm_loss: 2.1172, itc_loss: 0.2031, dyn_loss: 1.2658, Base Lr: 9.05e-06
+2026-12-23 11:31:00,549 TAN-PR.train INFO: Epoch 17 done. Time per batch: 0.198[s] Speed: 324.0[samples/s]
+2026-12-23 11:31:01,718 TAN-PR.train INFO: Evaluating test at epoch 17
+2026-12-23 11:31:55,983 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 63.100 | 79.691 | 85.243 | 37.382 | 7.171 |
+| best (epoch 17) | 63.100 | 79.691 | 85.243 | 37.382 | 7.171 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:36:04,581 TAN-PR.train INFO: ==> Statistics for epoch [18]: 3641 image clusters
+2026-12-23 11:36:35,540 TAN-PR.train INFO: Epoch[18] Iteration[100/542], loss: 3.1995, cdm_loss: 1.7698, itc_loss: 0.1678, dyn_loss: 1.2619, Base Lr: 8.87e-06
+2026-12-23 11:37:04,947 TAN-PR.train INFO: Epoch[18] Iteration[200/542], loss: 3.2601, cdm_loss: 1.8279, itc_loss: 0.1745, dyn_loss: 1.2577, Base Lr: 8.87e-06
+2026-12-23 11:37:34,430 TAN-PR.train INFO: Epoch[18] Iteration[300/542], loss: 3.4015, cdm_loss: 1.9568, itc_loss: 0.1893, dyn_loss: 1.2554, Base Lr: 8.87e-06
+2026-12-23 11:38:04,006 TAN-PR.train INFO: Epoch[18] Iteration[400/542], loss: 3.3901, cdm_loss: 1.9512, itc_loss: 0.1842, dyn_loss: 1.2546, Base Lr: 8.87e-06
+2026-12-23 11:38:33,462 TAN-PR.train INFO: Epoch[18] Iteration[500/542], loss: 3.3925, cdm_loss: 1.9522, itc_loss: 0.1831, dyn_loss: 1.2572, Base Lr: 8.87e-06
+2026-12-23 11:38:45,921 TAN-PR.train INFO: Epoch 18 done. Time per batch: 0.298[s] Speed: 215.0[samples/s]
+2026-12-23 11:38:46,982 TAN-PR.train INFO: Evaluating test at epoch 18
+2026-12-23 11:39:38,288 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 62.334 | 79.348 | 85.187 | 36.773 | 7.459 |
+| best (epoch 17) | 63.100 | 79.691 | 85.243 | 37.382 | 7.171 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:43:45,611 TAN-PR.train INFO: ==> Statistics for epoch [19]: 3617 image clusters
+2026-12-23 11:44:01,583 TAN-PR.train INFO: Epoch[19] Iteration[100/542], loss: 3.4166, cdm_loss: 1.9641, itc_loss: 0.1905, dyn_loss: 1.2620, Base Lr: 8.68e-06
+2026-12-23 11:44:26,718 TAN-PR.train INFO: Epoch[19] Iteration[200/542], loss: 3.3285, cdm_loss: 1.8891, itc_loss: 0.1800, dyn_loss: 1.2594, Base Lr: 8.68e-06
+2026-12-23 11:44:54,456 TAN-PR.train INFO: Epoch[19] Iteration[300/542], loss: 3.3485, cdm_loss: 1.9052, itc_loss: 0.1802, dyn_loss: 1.2632, Base Lr: 8.68e-06
+2026-12-23 11:45:22,247 TAN-PR.train INFO: Epoch[19] Iteration[400/542], loss: 3.3215, cdm_loss: 1.8808, itc_loss: 0.1764, dyn_loss: 1.2642, Base Lr: 8.68e-06
+2026-12-23 11:45:49,957 TAN-PR.train INFO: Epoch[19] Iteration[500/542], loss: 3.3165, cdm_loss: 1.8826, itc_loss: 0.1741, dyn_loss: 1.2598, Base Lr: 8.68e-06
+2026-12-23 11:46:01,803 TAN-PR.train INFO: Epoch 19 done. Time per batch: 0.251[s] Speed: 254.7[samples/s]
+2026-12-23 11:46:02,926 TAN-PR.train INFO: Evaluating test at epoch 19
+2026-12-23 11:46:55,356 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 63.024 | 80.114 | 85.727 | 37.617 | 7.756 |
+| best (epoch 17) | 63.100 | 79.691 | 85.243 | 37.382 | 7.171 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:48:56,427 TAN-PR.train INFO: ==> Statistics for epoch [20]: 3664 image clusters
+2026-12-23 11:49:25,597 TAN-PR.train INFO: Epoch[20] Iteration[100/542], loss: 3.2339, cdm_loss: 1.8219, itc_loss: 0.1638, dyn_loss: 1.2482, Base Lr: 8.48e-06
+2026-12-23 11:49:48,013 TAN-PR.train INFO: Epoch[20] Iteration[200/542], loss: 3.2321, cdm_loss: 1.8233, itc_loss: 0.1668, dyn_loss: 1.2420, Base Lr: 8.48e-06
+2026-12-23 11:50:02,203 TAN-PR.train INFO: Epoch[20] Iteration[300/542], loss: 3.2486, cdm_loss: 1.8350, itc_loss: 0.1697, dyn_loss: 1.2439, Base Lr: 8.48e-06
+2026-12-23 11:50:16,541 TAN-PR.train INFO: Epoch[20] Iteration[400/542], loss: 3.2330, cdm_loss: 1.8206, itc_loss: 0.1659, dyn_loss: 1.2465, Base Lr: 8.48e-06
+2026-12-23 11:50:30,934 TAN-PR.train INFO: Epoch[20] Iteration[500/542], loss: 3.2372, cdm_loss: 1.8219, itc_loss: 0.1647, dyn_loss: 1.2506, Base Lr: 8.48e-06
+2026-12-23 11:50:37,112 TAN-PR.train INFO: Epoch 20 done. Time per batch: 0.186[s] Speed: 344.5[samples/s]
+2026-12-23 11:50:38,123 TAN-PR.train INFO: Evaluating test at epoch 20
+2026-12-23 11:51:29,854 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 62.631 | 79.499 | 85.177 | 37.184 | 7.653 |
+| best (epoch 17) | 63.100 | 79.691 | 85.243 | 37.382 | 7.171 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 11:55:38,268 TAN-PR.train INFO: ==> Statistics for epoch [21]: 3670 image clusters
+2026-12-23 11:56:09,662 TAN-PR.train INFO: Epoch[21] Iteration[100/542], loss: 9.9355, cdm_loss: 1.7432, chm_loss: 6.7944, itc_loss: 0.1617, dyn_loss: 1.2362, Base Lr: 8.27e-06
+2026-12-23 11:56:39,498 TAN-PR.train INFO: Epoch[21] Iteration[200/542], loss: 9.9403, cdm_loss: 1.8088, chm_loss: 6.7154, itc_loss: 0.1783, dyn_loss: 1.2379, Base Lr: 8.27e-06
+2026-12-23 11:57:09,327 TAN-PR.train INFO: Epoch[21] Iteration[300/542], loss: 9.9866, cdm_loss: 1.8719, chm_loss: 6.6908, itc_loss: 0.1900, dyn_loss: 1.2340, Base Lr: 8.27e-06
+2026-12-23 11:57:39,202 TAN-PR.train INFO: Epoch[21] Iteration[400/542], loss: 9.9783, cdm_loss: 1.8986, chm_loss: 6.6411, itc_loss: 0.1989, dyn_loss: 1.2397, Base Lr: 8.27e-06
+2026-12-23 11:58:09,088 TAN-PR.train INFO: Epoch[21] Iteration[500/542], loss: 9.9196, cdm_loss: 1.9064, chm_loss: 6.5709, itc_loss: 0.2017, dyn_loss: 1.2406, Base Lr: 8.27e-06
+2026-12-23 11:58:21,751 TAN-PR.train INFO: Epoch 21 done. Time per batch: 0.302[s] Speed: 212.2[samples/s]
+2026-12-23 11:58:22,815 TAN-PR.train INFO: Evaluating test at epoch 21
+2026-12-23 11:59:16,851 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 65.029 | 80.441 | 85.767 | 39.213 | 8.118 |
+| best (epoch 21) | 65.029 | 80.441 | 85.767 | 39.213 | 8.118 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:03:25,313 TAN-PR.train INFO: ==> Statistics for epoch [22]: 3667 image clusters
+2026-12-23 12:03:50,647 TAN-PR.train INFO: Epoch[22] Iteration[100/542], loss: 8.8315, cdm_loss: 1.6440, chm_loss: 5.7723, itc_loss: 0.1817, dyn_loss: 1.2335, Base Lr: 8.05e-06
+2026-12-23 12:04:04,869 TAN-PR.train INFO: Epoch[22] Iteration[200/542], loss: 8.8432, cdm_loss: 1.6538, chm_loss: 5.7681, itc_loss: 0.1888, dyn_loss: 1.2325, Base Lr: 8.05e-06
+2026-12-23 12:04:23,127 TAN-PR.train INFO: Epoch[22] Iteration[300/542], loss: 8.9858, cdm_loss: 1.7183, chm_loss: 5.8397, itc_loss: 0.1911, dyn_loss: 1.2367, Base Lr: 8.05e-06
+2026-12-23 12:04:51,111 TAN-PR.train INFO: Epoch[22] Iteration[400/542], loss: 8.9266, cdm_loss: 1.6876, chm_loss: 5.8186, itc_loss: 0.1879, dyn_loss: 1.2325, Base Lr: 8.05e-06
+2026-12-23 12:05:19,309 TAN-PR.train INFO: Epoch[22] Iteration[500/542], loss: 8.9100, cdm_loss: 1.6966, chm_loss: 5.7909, itc_loss: 0.1928, dyn_loss: 1.2297, Base Lr: 8.05e-06
+2026-12-23 12:05:31,291 TAN-PR.train INFO: Epoch 22 done. Time per batch: 0.232[s] Speed: 275.3[samples/s]
+2026-12-23 12:05:32,307 TAN-PR.train INFO: Evaluating test at epoch 22
+2026-12-23 12:06:23,764 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 65.926 | 80.849 | 86.220 | 39.188 | 7.970 |
+| best (epoch 22) | 65.926 | 80.849 | 86.220 | 39.188 | 7.970 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:08:45,517 TAN-PR.train INFO: ==> Statistics for epoch [23]: 3659 image clusters
+2026-12-23 12:09:15,482 TAN-PR.train INFO: Epoch[23] Iteration[100/542], loss: 8.2293, cdm_loss: 1.4989, chm_loss: 5.3443, itc_loss: 0.1636, dyn_loss: 1.2225, Base Lr: 7.82e-06
+2026-12-23 12:09:35,600 TAN-PR.train INFO: Epoch[23] Iteration[200/542], loss: 8.3451, cdm_loss: 1.5543, chm_loss: 5.3839, itc_loss: 0.1818, dyn_loss: 1.2251, Base Lr: 7.82e-06
+2026-12-23 12:09:49,954 TAN-PR.train INFO: Epoch[23] Iteration[300/542], loss: 8.3331, cdm_loss: 1.5478, chm_loss: 5.3839, itc_loss: 0.1768, dyn_loss: 1.2247, Base Lr: 7.82e-06
+2026-12-23 12:10:04,180 TAN-PR.train INFO: Epoch[23] Iteration[400/542], loss: 8.2497, cdm_loss: 1.5155, chm_loss: 5.3369, itc_loss: 0.1735, dyn_loss: 1.2237, Base Lr: 7.82e-06
+2026-12-23 12:10:21,971 TAN-PR.train INFO: Epoch[23] Iteration[500/542], loss: 8.2113, cdm_loss: 1.5016, chm_loss: 5.3161, itc_loss: 0.1713, dyn_loss: 1.2223, Base Lr: 7.82e-06
+2026-12-23 12:10:31,366 TAN-PR.train INFO: Epoch 23 done. Time per batch: 0.195[s] Speed: 327.7[samples/s]
+2026-12-23 12:10:32,403 TAN-PR.train INFO: Evaluating test at epoch 23
+2026-12-23 12:11:23,792 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 66.047 | 81.132 | 86.311 | 39.814 | 8.221 |
+| best (epoch 23) | 66.047 | 81.132 | 86.311 | 39.814 | 8.221 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:15:31,668 TAN-PR.train INFO: ==> Statistics for epoch [24]: 3693 image clusters
+2026-12-23 12:16:02,921 TAN-PR.train INFO: Epoch[24] Iteration[100/542], loss: 7.8123, cdm_loss: 1.3984, chm_loss: 5.0237, itc_loss: 0.1627, dyn_loss: 1.2274, Base Lr: 7.58e-06
+2026-12-23 12:16:32,621 TAN-PR.train INFO: Epoch[24] Iteration[200/542], loss: 7.7431, cdm_loss: 1.3468, chm_loss: 5.0147, itc_loss: 0.1546, dyn_loss: 1.2271, Base Lr: 7.58e-06
+2026-12-23 12:17:02,367 TAN-PR.train INFO: Epoch[24] Iteration[300/542], loss: 7.7821, cdm_loss: 1.3653, chm_loss: 5.0282, itc_loss: 0.1615, dyn_loss: 1.2271, Base Lr: 7.58e-06
+2026-12-23 12:17:32,092 TAN-PR.train INFO: Epoch[24] Iteration[400/542], loss: 7.7169, cdm_loss: 1.3272, chm_loss: 5.0057, itc_loss: 0.1542, dyn_loss: 1.2299, Base Lr: 7.58e-06
+2026-12-23 12:18:01,776 TAN-PR.train INFO: Epoch[24] Iteration[500/542], loss: 7.7394, cdm_loss: 1.3467, chm_loss: 5.0030, itc_loss: 0.1572, dyn_loss: 1.2326, Base Lr: 7.58e-06
+2026-12-23 12:18:14,311 TAN-PR.train INFO: Epoch 24 done. Time per batch: 0.300[s] Speed: 213.3[samples/s]
+2026-12-23 12:18:15,327 TAN-PR.train INFO: Evaluating test at epoch 24
+2026-12-23 12:19:08,250 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 66.611 | 81.363 | 86.482 | 40.056 | 8.071 |
+| best (epoch 24) | 66.611 | 81.363 | 86.482 | 40.056 | 8.071 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:23:16,673 TAN-PR.train INFO: ==> Statistics for epoch [25]: 3672 image clusters
+2026-12-23 12:23:37,445 TAN-PR.train INFO: Epoch[25] Iteration[100/542], loss: 7.2970, cdm_loss: 1.1899, chm_loss: 4.7557, itc_loss: 0.1294, dyn_loss: 1.2220, Base Lr: 7.33e-06
+2026-12-23 12:23:51,450 TAN-PR.train INFO: Epoch[25] Iteration[200/542], loss: 7.4155, cdm_loss: 1.2672, chm_loss: 4.7840, itc_loss: 0.1408, dyn_loss: 1.2235, Base Lr: 7.33e-06
+2026-12-23 12:24:13,628 TAN-PR.train INFO: Epoch[25] Iteration[300/542], loss: 7.4213, cdm_loss: 1.2739, chm_loss: 4.7830, itc_loss: 0.1428, dyn_loss: 1.2215, Base Lr: 7.33e-06
+2026-12-23 12:24:41,546 TAN-PR.train INFO: Epoch[25] Iteration[400/542], loss: 7.4081, cdm_loss: 1.2599, chm_loss: 4.7797, itc_loss: 0.1424, dyn_loss: 1.2261, Base Lr: 7.33e-06
+2026-12-23 12:25:09,690 TAN-PR.train INFO: Epoch[25] Iteration[500/542], loss: 7.3830, cdm_loss: 1.2567, chm_loss: 4.7560, itc_loss: 0.1419, dyn_loss: 1.2285, Base Lr: 7.33e-06
+2026-12-23 12:25:21,581 TAN-PR.train INFO: Epoch 25 done. Time per batch: 0.230[s] Speed: 277.7[samples/s]
+2026-12-23 12:25:22,618 TAN-PR.train INFO: Evaluating test at epoch 25
+2026-12-23 12:26:14,624 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 66.112 | 81.404 | 86.427 | 39.399 | 7.658 |
+| best (epoch 24) | 66.611 | 81.363 | 86.482 | 40.056 | 8.071 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:28:31,238 TAN-PR.train INFO: ==> Statistics for epoch [26]: 3672 image clusters
+2026-12-23 12:29:01,750 TAN-PR.train INFO: Epoch[26] Iteration[100/542], loss: 6.9827, cdm_loss: 1.1207, chm_loss: 4.4964, itc_loss: 0.1283, dyn_loss: 1.2373, Base Lr: 7.08e-06
+2026-12-23 12:29:26,006 TAN-PR.train INFO: Epoch[26] Iteration[200/542], loss: 7.0217, cdm_loss: 1.1485, chm_loss: 4.5056, itc_loss: 0.1316, dyn_loss: 1.2360, Base Lr: 7.08e-06
+2026-12-23 12:29:40,030 TAN-PR.train INFO: Epoch[26] Iteration[300/542], loss: 7.0712, cdm_loss: 1.1723, chm_loss: 4.5314, itc_loss: 0.1372, dyn_loss: 1.2302, Base Lr: 7.08e-06
+2026-12-23 12:29:54,189 TAN-PR.train INFO: Epoch[26] Iteration[400/542], loss: 7.0880, cdm_loss: 1.1675, chm_loss: 4.5572, itc_loss: 0.1359, dyn_loss: 1.2274, Base Lr: 7.08e-06
+2026-12-23 12:30:08,304 TAN-PR.train INFO: Epoch[26] Iteration[500/542], loss: 7.1102, cdm_loss: 1.1914, chm_loss: 4.5549, itc_loss: 0.1395, dyn_loss: 1.2244, Base Lr: 7.08e-06
+2026-12-23 12:30:14,417 TAN-PR.train INFO: Epoch 26 done. Time per batch: 0.190[s] Speed: 336.2[samples/s]
+2026-12-23 12:30:15,470 TAN-PR.train INFO: Evaluating test at epoch 26
+2026-12-23 12:30:55,545 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 66.490 | 81.253 | 86.704 | 40.046 | 8.038 |
+| best (epoch 24) | 66.611 | 81.363 | 86.482 | 40.056 | 8.071 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:33:27,610 TAN-PR.train INFO: ==> Statistics for epoch [27]: 3665 image clusters
+2026-12-23 12:33:59,233 TAN-PR.train INFO: Epoch[27] Iteration[100/542], loss: 6.4980, cdm_loss: 0.9746, chm_loss: 4.2015, itc_loss: 0.1113, dyn_loss: 1.2106, Base Lr: 6.81e-06
+2026-12-23 12:34:29,144 TAN-PR.train INFO: Epoch[27] Iteration[200/542], loss: 6.7316, cdm_loss: 1.0752, chm_loss: 4.3164, itc_loss: 0.1253, dyn_loss: 1.2147, Base Lr: 6.81e-06
+2026-12-23 12:34:59,041 TAN-PR.train INFO: Epoch[27] Iteration[300/542], loss: 6.8187, cdm_loss: 1.1253, chm_loss: 4.3444, itc_loss: 0.1320, dyn_loss: 1.2170, Base Lr: 6.81e-06
+2026-12-23 12:35:28,869 TAN-PR.train INFO: Epoch[27] Iteration[400/542], loss: 6.7800, cdm_loss: 1.0989, chm_loss: 4.3406, itc_loss: 0.1255, dyn_loss: 1.2149, Base Lr: 6.81e-06
+2026-12-23 12:35:58,676 TAN-PR.train INFO: Epoch[27] Iteration[500/542], loss: 6.8410, cdm_loss: 1.1258, chm_loss: 4.3673, itc_loss: 0.1307, dyn_loss: 1.2171, Base Lr: 6.81e-06
+2026-12-23 12:36:11,331 TAN-PR.train INFO: Epoch 27 done. Time per batch: 0.302[s] Speed: 211.9[samples/s]
+2026-12-23 12:36:12,372 TAN-PR.train INFO: Evaluating test at epoch 27
+2026-12-23 12:37:03,777 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 66.702 | 81.565 | 86.512 | 40.328 | 8.494 |
+| best (epoch 27) | 66.702 | 81.565 | 86.512 | 40.328 | 8.494 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:41:11,023 TAN-PR.train INFO: ==> Statistics for epoch [28]: 3687 image clusters
+2026-12-23 12:41:42,489 TAN-PR.train INFO: Epoch[28] Iteration[100/542], loss: 6.4426, cdm_loss: 0.9733, chm_loss: 4.1317, itc_loss: 0.1144, dyn_loss: 1.2233, Base Lr: 6.55e-06
+2026-12-23 12:42:12,330 TAN-PR.train INFO: Epoch[28] Iteration[200/542], loss: 6.4006, cdm_loss: 0.9597, chm_loss: 4.1093, itc_loss: 0.1124, dyn_loss: 1.2192, Base Lr: 6.55e-06
+2026-12-23 12:42:42,014 TAN-PR.train INFO: Epoch[28] Iteration[300/542], loss: 6.5223, cdm_loss: 1.0009, chm_loss: 4.1897, itc_loss: 0.1132, dyn_loss: 1.2185, Base Lr: 6.55e-06
+2026-12-23 12:43:11,714 TAN-PR.train INFO: Epoch[28] Iteration[400/542], loss: 6.6372, cdm_loss: 1.0493, chm_loss: 4.2467, itc_loss: 0.1189, dyn_loss: 1.2223, Base Lr: 6.55e-06
+2026-12-23 12:43:41,455 TAN-PR.train INFO: Epoch[28] Iteration[500/542], loss: 6.6218, cdm_loss: 1.0472, chm_loss: 4.2302, itc_loss: 0.1202, dyn_loss: 1.2242, Base Lr: 6.55e-06
+2026-12-23 12:43:54,068 TAN-PR.train INFO: Epoch 28 done. Time per batch: 0.301[s] Speed: 212.8[samples/s]
+2026-12-23 12:43:55,092 TAN-PR.train INFO: Evaluating test at epoch 28
+2026-12-23 12:44:45,964 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 66.994 | 81.494 | 86.689 | 40.202 | 7.948 |
+| best (epoch 28) | 66.994 | 81.494 | 86.689 | 40.202 | 7.948 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:46:33,762 TAN-PR.train INFO: ==> Statistics for epoch [29]: 3670 image clusters
+2026-12-23 12:47:03,667 TAN-PR.train INFO: Epoch[29] Iteration[100/542], loss: 6.4188, cdm_loss: 0.9960, chm_loss: 4.0704, itc_loss: 0.1146, dyn_loss: 1.2379, Base Lr: 6.27e-06
+2026-12-23 12:47:31,772 TAN-PR.train INFO: Epoch[29] Iteration[200/542], loss: 6.4243, cdm_loss: 0.9981, chm_loss: 4.0746, itc_loss: 0.1134, dyn_loss: 1.2381, Base Lr: 6.27e-06
+2026-12-23 12:47:59,847 TAN-PR.train INFO: Epoch[29] Iteration[300/542], loss: 6.4099, cdm_loss: 0.9971, chm_loss: 4.0669, itc_loss: 0.1133, dyn_loss: 1.2325, Base Lr: 6.27e-06
+2026-12-23 12:48:27,743 TAN-PR.train INFO: Epoch[29] Iteration[400/542], loss: 6.4111, cdm_loss: 0.9946, chm_loss: 4.0713, itc_loss: 0.1183, dyn_loss: 1.2269, Base Lr: 6.27e-06
+2026-12-23 12:48:55,877 TAN-PR.train INFO: Epoch[29] Iteration[500/542], loss: 6.4331, cdm_loss: 1.0056, chm_loss: 4.0848, itc_loss: 0.1166, dyn_loss: 1.2260, Base Lr: 6.27e-06
+2026-12-23 12:49:07,768 TAN-PR.train INFO: Epoch 29 done. Time per batch: 0.284[s] Speed: 225.2[samples/s]
+2026-12-23 12:49:08,791 TAN-PR.train INFO: Evaluating test at epoch 29
+2026-12-23 12:50:00,057 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.065 | 81.630 | 86.790 | 40.129 | 8.122 |
+| best (epoch 29) | 67.065 | 81.630 | 86.790 | 40.129 | 8.122 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:51:31,478 TAN-PR.train INFO: ==> Statistics for epoch [30]: 3674 image clusters
+2026-12-23 12:51:47,420 TAN-PR.train INFO: Epoch[30] Iteration[100/542], loss: 6.1360, cdm_loss: 0.9112, chm_loss: 3.9119, itc_loss: 0.1067, dyn_loss: 1.2062, Base Lr: 5.99e-06
+2026-12-23 12:52:01,571 TAN-PR.train INFO: Epoch[30] Iteration[200/542], loss: 6.1927, cdm_loss: 0.9302, chm_loss: 3.9442, itc_loss: 0.1092, dyn_loss: 1.2092, Base Lr: 5.99e-06
+2026-12-23 12:52:19,558 TAN-PR.train INFO: Epoch[30] Iteration[300/542], loss: 6.0577, cdm_loss: 0.8831, chm_loss: 3.8666, itc_loss: 0.1008, dyn_loss: 1.2072, Base Lr: 5.99e-06
+2026-12-23 12:52:44,192 TAN-PR.train INFO: Epoch[30] Iteration[400/542], loss: 6.0875, cdm_loss: 0.8998, chm_loss: 3.8792, itc_loss: 0.1029, dyn_loss: 1.2056, Base Lr: 5.99e-06
+2026-12-23 12:53:13,811 TAN-PR.train INFO: Epoch[30] Iteration[500/542], loss: 6.1302, cdm_loss: 0.9190, chm_loss: 3.9006, itc_loss: 0.1042, dyn_loss: 1.2063, Base Lr: 5.99e-06
+2026-12-23 12:53:26,379 TAN-PR.train INFO: Epoch 30 done. Time per batch: 0.212[s] Speed: 301.9[samples/s]
+2026-12-23 12:53:27,495 TAN-PR.train INFO: Evaluating test at epoch 30
+2026-12-23 12:54:18,830 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 66.929 | 81.414 | 86.790 | 40.379 | 8.403 |
+| best (epoch 29) | 67.065 | 81.630 | 86.790 | 40.129 | 8.122 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 12:58:26,084 TAN-PR.train INFO: ==> Statistics for epoch [31]: 3668 image clusters
+2026-12-23 12:58:57,755 TAN-PR.train INFO: Epoch[31] Iteration[100/542], loss: 5.9522, cdm_loss: 0.8493, chm_loss: 3.7996, itc_loss: 0.0956, dyn_loss: 1.2077, Base Lr: 5.71e-06
+2026-12-23 12:59:27,667 TAN-PR.train INFO: Epoch[31] Iteration[200/542], loss: 5.9916, cdm_loss: 0.8767, chm_loss: 3.8022, itc_loss: 0.0999, dyn_loss: 1.2128, Base Lr: 5.71e-06
+2026-12-23 12:59:57,584 TAN-PR.train INFO: Epoch[31] Iteration[300/542], loss: 5.9379, cdm_loss: 0.8434, chm_loss: 3.7891, itc_loss: 0.0930, dyn_loss: 1.2124, Base Lr: 5.71e-06
+2026-12-23 13:00:27,509 TAN-PR.train INFO: Epoch[31] Iteration[400/542], loss: 5.9319, cdm_loss: 0.8446, chm_loss: 3.7786, itc_loss: 0.0938, dyn_loss: 1.2149, Base Lr: 5.71e-06
+2026-12-23 13:00:57,702 TAN-PR.train INFO: Epoch[31] Iteration[500/542], loss: 5.9627, cdm_loss: 0.8595, chm_loss: 3.7873, itc_loss: 0.0997, dyn_loss: 1.2162, Base Lr: 5.71e-06
+2026-12-23 13:01:10,446 TAN-PR.train INFO: Epoch 31 done. Time per batch: 0.303[s] Speed: 211.0[samples/s]
+2026-12-23 13:01:11,496 TAN-PR.train INFO: Evaluating test at epoch 31
+2026-12-23 13:02:03,424 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.140 | 81.615 | 86.568 | 40.343 | 8.219 |
+| best (epoch 31) | 67.140 | 81.615 | 86.568 | 40.343 | 8.219 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:06:12,279 TAN-PR.train INFO: ==> Statistics for epoch [32]: 3679 image clusters
+2026-12-23 13:06:33,406 TAN-PR.train INFO: Epoch[32] Iteration[100/542], loss: 5.7747, cdm_loss: 0.8314, chm_loss: 3.6404, itc_loss: 0.0939, dyn_loss: 1.2090, Base Lr: 5.43e-06
+2026-12-23 13:07:01,880 TAN-PR.train INFO: Epoch[32] Iteration[200/542], loss: 5.9134, cdm_loss: 0.8608, chm_loss: 3.7396, itc_loss: 0.0995, dyn_loss: 1.2136, Base Lr: 5.43e-06
+2026-12-23 13:07:29,812 TAN-PR.train INFO: Epoch[32] Iteration[300/542], loss: 5.9030, cdm_loss: 0.8544, chm_loss: 3.7323, itc_loss: 0.1018, dyn_loss: 1.2144, Base Lr: 5.43e-06
+2026-12-23 13:07:58,578 TAN-PR.train INFO: Epoch[32] Iteration[400/542], loss: 5.8744, cdm_loss: 0.8417, chm_loss: 3.7186, itc_loss: 0.0993, dyn_loss: 1.2149, Base Lr: 5.43e-06
+2026-12-23 13:08:27,017 TAN-PR.train INFO: Epoch[32] Iteration[500/542], loss: 5.8910, cdm_loss: 0.8414, chm_loss: 3.7363, itc_loss: 0.0991, dyn_loss: 1.2142, Base Lr: 5.43e-06
+2026-12-23 13:08:39,233 TAN-PR.train INFO: Epoch 32 done. Time per batch: 0.271[s] Speed: 236.0[samples/s]
+2026-12-23 13:08:40,531 TAN-PR.train INFO: Evaluating test at epoch 32
+2026-12-23 13:09:34,861 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.231 | 81.766 | 86.905 | 40.735 | 8.330 |
+| best (epoch 32) | 67.231 | 81.766 | 86.905 | 40.735 | 8.330 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:11:30,839 TAN-PR.train INFO: ==> Statistics for epoch [33]: 3671 image clusters
+2026-12-23 13:11:48,496 TAN-PR.train INFO: Epoch[33] Iteration[100/542], loss: 5.6804, cdm_loss: 0.7730, chm_loss: 3.6082, itc_loss: 0.0870, dyn_loss: 1.2121, Base Lr: 5.14e-06
+2026-12-23 13:12:04,475 TAN-PR.train INFO: Epoch[33] Iteration[200/542], loss: 5.6728, cdm_loss: 0.7829, chm_loss: 3.5849, itc_loss: 0.0897, dyn_loss: 1.2154, Base Lr: 5.14e-06
+2026-12-23 13:12:19,894 TAN-PR.train INFO: Epoch[33] Iteration[300/542], loss: 5.6841, cdm_loss: 0.7891, chm_loss: 3.5909, itc_loss: 0.0919, dyn_loss: 1.2123, Base Lr: 5.14e-06
+2026-12-23 13:12:35,133 TAN-PR.train INFO: Epoch[33] Iteration[400/542], loss: 5.6393, cdm_loss: 0.7713, chm_loss: 3.5649, itc_loss: 0.0902, dyn_loss: 1.2129, Base Lr: 5.14e-06
+2026-12-23 13:12:50,029 TAN-PR.train INFO: Epoch[33] Iteration[500/542], loss: 5.6610, cdm_loss: 0.7732, chm_loss: 3.5852, itc_loss: 0.0904, dyn_loss: 1.2121, Base Lr: 5.14e-06
+2026-12-23 13:12:56,556 TAN-PR.train INFO: Epoch 33 done. Time per batch: 0.158[s] Speed: 404.7[samples/s]
+2026-12-23 13:12:57,991 TAN-PR.train INFO: Evaluating test at epoch 33
+2026-12-23 13:13:52,329 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.412 | 81.807 | 86.805 | 40.801 | 8.491 |
+| best (epoch 33) | 67.412 | 81.807 | 86.805 | 40.801 | 8.491 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:18:02,099 TAN-PR.train INFO: ==> Statistics for epoch [34]: 3647 image clusters
+2026-12-23 13:18:33,955 TAN-PR.train INFO: Epoch[34] Iteration[100/542], loss: 5.5768, cdm_loss: 0.7396, chm_loss: 3.5342, itc_loss: 0.0783, dyn_loss: 1.2246, Base Lr: 4.86e-06
+2026-12-23 13:19:03,994 TAN-PR.train INFO: Epoch[34] Iteration[200/542], loss: 5.5290, cdm_loss: 0.7380, chm_loss: 3.4812, itc_loss: 0.0840, dyn_loss: 1.2259, Base Lr: 4.86e-06
+2026-12-23 13:19:34,056 TAN-PR.train INFO: Epoch[34] Iteration[300/542], loss: 5.5559, cdm_loss: 0.7515, chm_loss: 3.4954, itc_loss: 0.0841, dyn_loss: 1.2249, Base Lr: 4.86e-06
+2026-12-23 13:20:04,103 TAN-PR.train INFO: Epoch[34] Iteration[400/542], loss: 5.5292, cdm_loss: 0.7420, chm_loss: 3.4813, itc_loss: 0.0828, dyn_loss: 1.2232, Base Lr: 4.86e-06
+2026-12-23 13:20:34,147 TAN-PR.train INFO: Epoch[34] Iteration[500/542], loss: 5.5729, cdm_loss: 0.7608, chm_loss: 3.5054, itc_loss: 0.0851, dyn_loss: 1.2216, Base Lr: 4.86e-06
+2026-12-23 13:20:46,878 TAN-PR.train INFO: Epoch 34 done. Time per batch: 0.304[s] Speed: 210.5[samples/s]
+2026-12-23 13:20:47,971 TAN-PR.train INFO: Evaluating test at epoch 34
+2026-12-23 13:21:42,589 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.216 | 81.892 | 86.885 | 40.600 | 8.579 |
+| best (epoch 33) | 67.412 | 81.807 | 86.805 | 40.801 | 8.491 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:24:21,963 TAN-PR.train INFO: ==> Statistics for epoch [35]: 3671 image clusters
+2026-12-23 13:24:53,844 TAN-PR.train INFO: Epoch[35] Iteration[100/542], loss: 5.5606, cdm_loss: 0.7900, chm_loss: 3.4614, itc_loss: 0.0827, dyn_loss: 1.2265, Base Lr: 4.57e-06
+2026-12-23 13:25:23,907 TAN-PR.train INFO: Epoch[35] Iteration[200/542], loss: 5.5553, cdm_loss: 0.7883, chm_loss: 3.4642, itc_loss: 0.0860, dyn_loss: 1.2169, Base Lr: 4.57e-06
+2026-12-23 13:25:53,939 TAN-PR.train INFO: Epoch[35] Iteration[300/542], loss: 5.5074, cdm_loss: 0.7641, chm_loss: 3.4400, itc_loss: 0.0871, dyn_loss: 1.2162, Base Lr: 4.57e-06
+2026-12-23 13:26:24,002 TAN-PR.train INFO: Epoch[35] Iteration[400/542], loss: 5.4962, cdm_loss: 0.7711, chm_loss: 3.4214, itc_loss: 0.0873, dyn_loss: 1.2164, Base Lr: 4.57e-06
+2026-12-23 13:26:53,929 TAN-PR.train INFO: Epoch[35] Iteration[500/542], loss: 5.4726, cdm_loss: 0.7550, chm_loss: 3.4149, itc_loss: 0.0848, dyn_loss: 1.2177, Base Lr: 4.57e-06
+2026-12-23 13:27:06,677 TAN-PR.train INFO: Epoch 35 done. Time per batch: 0.304[s] Speed: 210.6[samples/s]
+2026-12-23 13:27:08,266 TAN-PR.train INFO: Evaluating test at epoch 35
+2026-12-23 13:28:01,819 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.256 | 81.953 | 86.916 | 40.495 | 8.417 |
+| best (epoch 33) | 67.412 | 81.807 | 86.805 | 40.801 | 8.491 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:32:12,321 TAN-PR.train INFO: ==> Statistics for epoch [36]: 3694 image clusters
+2026-12-23 13:32:44,322 TAN-PR.train INFO: Epoch[36] Iteration[100/542], loss: 5.3849, cdm_loss: 0.7517, chm_loss: 3.3324, itc_loss: 0.0864, dyn_loss: 1.2144, Base Lr: 4.29e-06
+2026-12-23 13:33:14,136 TAN-PR.train INFO: Epoch[36] Iteration[200/542], loss: 5.4394, cdm_loss: 0.7626, chm_loss: 3.3724, itc_loss: 0.0861, dyn_loss: 1.2183, Base Lr: 4.29e-06
+2026-12-23 13:33:44,010 TAN-PR.train INFO: Epoch[36] Iteration[300/542], loss: 5.4247, cdm_loss: 0.7527, chm_loss: 3.3666, itc_loss: 0.0876, dyn_loss: 1.2179, Base Lr: 4.29e-06
+2026-12-23 13:34:13,831 TAN-PR.train INFO: Epoch[36] Iteration[400/542], loss: 5.4445, cdm_loss: 0.7533, chm_loss: 3.3864, itc_loss: 0.0879, dyn_loss: 1.2169, Base Lr: 4.29e-06
+2026-12-23 13:34:43,721 TAN-PR.train INFO: Epoch[36] Iteration[500/542], loss: 5.4064, cdm_loss: 0.7299, chm_loss: 3.3762, itc_loss: 0.0837, dyn_loss: 1.2166, Base Lr: 4.29e-06
+2026-12-23 13:34:56,377 TAN-PR.train INFO: Epoch 36 done. Time per batch: 0.303[s] Speed: 211.4[samples/s]
+2026-12-23 13:34:57,462 TAN-PR.train INFO: Evaluating test at epoch 36
+2026-12-23 13:35:49,245 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.740 | 82.054 | 86.870 | 40.628 | 8.184 |
+| best (epoch 36) | 67.740 | 82.054 | 86.870 | 40.628 | 8.184 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:39:57,981 TAN-PR.train INFO: ==> Statistics for epoch [37]: 3683 image clusters
+2026-12-23 13:40:18,926 TAN-PR.train INFO: Epoch[37] Iteration[100/542], loss: 5.0729, cdm_loss: 0.6366, chm_loss: 3.1407, itc_loss: 0.0759, dyn_loss: 1.2197, Base Lr: 4.01e-06
+2026-12-23 13:40:33,213 TAN-PR.train INFO: Epoch[37] Iteration[200/542], loss: 5.1910, cdm_loss: 0.6879, chm_loss: 3.2053, itc_loss: 0.0811, dyn_loss: 1.2168, Base Lr: 4.01e-06
+2026-12-23 13:40:57,737 TAN-PR.train INFO: Epoch[37] Iteration[300/542], loss: 5.1428, cdm_loss: 0.6657, chm_loss: 3.1792, itc_loss: 0.0777, dyn_loss: 1.2202, Base Lr: 4.01e-06
+2026-12-23 13:41:27,349 TAN-PR.train INFO: Epoch[37] Iteration[400/542], loss: 5.2215, cdm_loss: 0.6928, chm_loss: 3.2243, itc_loss: 0.0840, dyn_loss: 1.2204, Base Lr: 4.01e-06
+2026-12-23 13:41:56,947 TAN-PR.train INFO: Epoch[37] Iteration[500/542], loss: 5.2405, cdm_loss: 0.7043, chm_loss: 3.2307, itc_loss: 0.0845, dyn_loss: 1.2210, Base Lr: 4.01e-06
+2026-12-23 13:42:09,503 TAN-PR.train INFO: Epoch 37 done. Time per batch: 0.243[s] Speed: 263.7[samples/s]
+2026-12-23 13:42:11,165 TAN-PR.train INFO: Evaluating test at epoch 37
+2026-12-23 13:43:03,151 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.483 | 82.099 | 86.795 | 40.834 | 8.553 |
+| best (epoch 36) | 67.740 | 82.054 | 86.870 | 40.628 | 8.184 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:47:08,074 TAN-PR.train INFO: ==> Statistics for epoch [38]: 3674 image clusters
+2026-12-23 13:47:36,569 TAN-PR.train INFO: Epoch[38] Iteration[100/542], loss: 5.1687, cdm_loss: 0.6467, chm_loss: 3.2315, itc_loss: 0.0706, dyn_loss: 1.2199, Base Lr: 3.73e-06
+2026-12-23 13:47:50,718 TAN-PR.train INFO: Epoch[38] Iteration[200/542], loss: 5.3108, cdm_loss: 0.7376, chm_loss: 3.2697, itc_loss: 0.0871, dyn_loss: 1.2163, Base Lr: 3.73e-06
+2026-12-23 13:48:05,434 TAN-PR.train INFO: Epoch[38] Iteration[300/542], loss: 5.2464, cdm_loss: 0.6957, chm_loss: 3.2500, itc_loss: 0.0813, dyn_loss: 1.2193, Base Lr: 3.73e-06
+2026-12-23 13:48:23,192 TAN-PR.train INFO: Epoch[38] Iteration[400/542], loss: 5.1987, cdm_loss: 0.6769, chm_loss: 3.2294, itc_loss: 0.0763, dyn_loss: 1.2162, Base Lr: 3.73e-06
+2026-12-23 13:48:40,332 TAN-PR.train INFO: Epoch[38] Iteration[500/542], loss: 5.1975, cdm_loss: 0.6747, chm_loss: 3.2295, itc_loss: 0.0766, dyn_loss: 1.2167, Base Lr: 3.73e-06
+2026-12-23 13:48:47,513 TAN-PR.train INFO: Epoch 38 done. Time per batch: 0.183[s] Speed: 348.8[samples/s]
+2026-12-23 13:48:49,108 TAN-PR.train INFO: Evaluating test at epoch 38
+2026-12-23 13:49:30,975 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.901 | 82.220 | 87.162 | 40.774 | 8.283 |
+| best (epoch 38) | 67.901 | 82.220 | 87.162 | 40.774 | 8.283 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:52:55,124 TAN-PR.train INFO: ==> Statistics for epoch [39]: 3703 image clusters
+2026-12-23 13:53:16,218 TAN-PR.train INFO: Epoch[39] Iteration[100/542], loss: 5.0200, cdm_loss: 0.6362, chm_loss: 3.1074, itc_loss: 0.0673, dyn_loss: 1.2091, Base Lr: 3.45e-06
+2026-12-23 13:53:43,106 TAN-PR.train INFO: Epoch[39] Iteration[200/542], loss: 5.1793, cdm_loss: 0.6875, chm_loss: 3.2064, itc_loss: 0.0749, dyn_loss: 1.2105, Base Lr: 3.45e-06
+2026-12-23 13:54:03,677 TAN-PR.train INFO: Epoch[39] Iteration[300/542], loss: 5.1349, cdm_loss: 0.6647, chm_loss: 3.1871, itc_loss: 0.0722, dyn_loss: 1.2109, Base Lr: 3.45e-06
+2026-12-23 13:54:18,414 TAN-PR.train INFO: Epoch[39] Iteration[400/542], loss: 5.0940, cdm_loss: 0.6518, chm_loss: 3.1614, itc_loss: 0.0731, dyn_loss: 1.2077, Base Lr: 3.45e-06
+2026-12-23 13:54:36,458 TAN-PR.train INFO: Epoch[39] Iteration[500/542], loss: 5.0761, cdm_loss: 0.6441, chm_loss: 3.1497, itc_loss: 0.0726, dyn_loss: 1.2097, Base Lr: 3.45e-06
+2026-12-23 13:54:43,673 TAN-PR.train INFO: Epoch 39 done. Time per batch: 0.200[s] Speed: 319.6[samples/s]
+2026-12-23 13:54:44,743 TAN-PR.train INFO: Evaluating test at epoch 39
+2026-12-23 13:55:25,522 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.468 | 82.326 | 86.996 | 40.850 | 8.355 |
+| best (epoch 38) | 67.901 | 82.220 | 87.162 | 40.774 | 8.283 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 13:59:09,285 TAN-PR.train INFO: ==> Statistics for epoch [40]: 3678 image clusters
+2026-12-23 13:59:31,193 TAN-PR.train INFO: Epoch[40] Iteration[100/542], loss: 5.1545, cdm_loss: 0.7060, chm_loss: 3.1619, itc_loss: 0.0764, dyn_loss: 1.2102, Base Lr: 3.19e-06
+2026-12-23 13:59:53,600 TAN-PR.train INFO: Epoch[40] Iteration[200/542], loss: 5.0400, cdm_loss: 0.6460, chm_loss: 3.1130, itc_loss: 0.0720, dyn_loss: 1.2089, Base Lr: 3.19e-06
+2026-12-23 14:00:22,547 TAN-PR.train INFO: Epoch[40] Iteration[300/542], loss: 5.0428, cdm_loss: 0.6534, chm_loss: 3.1086, itc_loss: 0.0711, dyn_loss: 1.2097, Base Lr: 3.19e-06
+2026-12-23 14:00:47,026 TAN-PR.train INFO: Epoch[40] Iteration[400/542], loss: 5.0837, cdm_loss: 0.6665, chm_loss: 3.1352, itc_loss: 0.0737, dyn_loss: 1.2083, Base Lr: 3.19e-06
+2026-12-23 14:01:01,897 TAN-PR.train INFO: Epoch[40] Iteration[500/542], loss: 5.0877, cdm_loss: 0.6649, chm_loss: 3.1375, itc_loss: 0.0753, dyn_loss: 1.2100, Base Lr: 3.19e-06
+2026-12-23 14:01:08,822 TAN-PR.train INFO: Epoch 40 done. Time per batch: 0.221[s] Speed: 290.2[samples/s]
+2026-12-23 14:01:09,899 TAN-PR.train INFO: Evaluating test at epoch 40
+2026-12-23 14:01:53,607 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.785 | 82.079 | 87.036 | 41.032 | 8.468 |
+| best (epoch 38) | 67.901 | 82.220 | 87.162 | 40.774 | 8.283 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:04:36,843 TAN-PR.train INFO: ==> Statistics for epoch [41]: 3696 image clusters
+2026-12-23 14:04:59,577 TAN-PR.train INFO: Epoch[41] Iteration[100/542], loss: 4.8415, cdm_loss: 0.5631, chm_loss: 3.0199, itc_loss: 0.0613, dyn_loss: 1.1973, Base Lr: 2.92e-06
+2026-12-23 14:05:13,847 TAN-PR.train INFO: Epoch[41] Iteration[200/542], loss: 4.9511, cdm_loss: 0.6045, chm_loss: 3.0731, itc_loss: 0.0667, dyn_loss: 1.2069, Base Lr: 2.92e-06
+2026-12-23 14:05:28,008 TAN-PR.train INFO: Epoch[41] Iteration[300/542], loss: 4.9991, cdm_loss: 0.6258, chm_loss: 3.0928, itc_loss: 0.0729, dyn_loss: 1.2076, Base Lr: 2.92e-06
+2026-12-23 14:05:42,178 TAN-PR.train INFO: Epoch[41] Iteration[400/542], loss: 4.9767, cdm_loss: 0.6161, chm_loss: 3.0805, itc_loss: 0.0706, dyn_loss: 1.2094, Base Lr: 2.92e-06
+2026-12-23 14:05:56,114 TAN-PR.train INFO: Epoch[41] Iteration[500/542], loss: 4.9490, cdm_loss: 0.6101, chm_loss: 3.0639, itc_loss: 0.0688, dyn_loss: 1.2061, Base Lr: 2.92e-06
+2026-12-23 14:06:02,145 TAN-PR.train INFO: Epoch 41 done. Time per batch: 0.157[s] Speed: 406.6[samples/s]
+2026-12-23 14:06:03,161 TAN-PR.train INFO: Evaluating test at epoch 41
+2026-12-23 14:06:41,961 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.896 | 82.215 | 87.178 | 40.933 | 8.323 |
+| best (epoch 38) | 67.901 | 82.220 | 87.162 | 40.774 | 8.283 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:10:14,273 TAN-PR.train INFO: ==> Statistics for epoch [42]: 3685 image clusters
+2026-12-23 14:10:45,435 TAN-PR.train INFO: Epoch[42] Iteration[100/542], loss: 4.9612, cdm_loss: 0.6156, chm_loss: 3.0807, itc_loss: 0.0630, dyn_loss: 1.2019, Base Lr: 2.67e-06
+2026-12-23 14:11:15,217 TAN-PR.train INFO: Epoch[42] Iteration[200/542], loss: 4.9462, cdm_loss: 0.6012, chm_loss: 3.0767, itc_loss: 0.0631, dyn_loss: 1.2052, Base Lr: 2.67e-06
+2026-12-23 14:11:44,779 TAN-PR.train INFO: Epoch[42] Iteration[300/542], loss: 4.9156, cdm_loss: 0.5791, chm_loss: 3.0673, itc_loss: 0.0641, dyn_loss: 1.2051, Base Lr: 2.67e-06
+2026-12-23 14:12:14,495 TAN-PR.train INFO: Epoch[42] Iteration[400/542], loss: 4.9188, cdm_loss: 0.5887, chm_loss: 3.0581, itc_loss: 0.0653, dyn_loss: 1.2068, Base Lr: 2.67e-06
+2026-12-23 14:12:44,221 TAN-PR.train INFO: Epoch[42] Iteration[500/542], loss: 4.8830, cdm_loss: 0.5830, chm_loss: 3.0275, itc_loss: 0.0651, dyn_loss: 1.2073, Base Lr: 2.67e-06
+2026-12-23 14:12:56,829 TAN-PR.train INFO: Epoch 42 done. Time per batch: 0.300[s] Speed: 213.4[samples/s]
+2026-12-23 14:12:58,007 TAN-PR.train INFO: Evaluating test at epoch 42
+2026-12-23 14:13:50,054 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.931 | 82.185 | 87.092 | 40.883 | 8.259 |
+| best (epoch 42) | 67.931 | 82.185 | 87.092 | 40.883 | 8.259 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:17:09,298 TAN-PR.train INFO: ==> Statistics for epoch [43]: 3674 image clusters
+2026-12-23 14:17:40,310 TAN-PR.train INFO: Epoch[43] Iteration[100/542], loss: 4.7835, cdm_loss: 0.5655, chm_loss: 2.9486, itc_loss: 0.0681, dyn_loss: 1.2014, Base Lr: 2.42e-06
+2026-12-23 14:18:10,107 TAN-PR.train INFO: Epoch[43] Iteration[200/542], loss: 4.8140, cdm_loss: 0.5715, chm_loss: 2.9684, itc_loss: 0.0670, dyn_loss: 1.2070, Base Lr: 2.42e-06
+2026-12-23 14:18:39,544 TAN-PR.train INFO: Epoch[43] Iteration[300/542], loss: 4.8808, cdm_loss: 0.5968, chm_loss: 3.0062, itc_loss: 0.0688, dyn_loss: 1.2091, Base Lr: 2.42e-06
+2026-12-23 14:19:08,930 TAN-PR.train INFO: Epoch[43] Iteration[400/542], loss: 4.8998, cdm_loss: 0.6055, chm_loss: 3.0161, itc_loss: 0.0681, dyn_loss: 1.2100, Base Lr: 2.42e-06
+2026-12-23 14:19:38,265 TAN-PR.train INFO: Epoch[43] Iteration[500/542], loss: 4.8676, cdm_loss: 0.5892, chm_loss: 3.0037, itc_loss: 0.0659, dyn_loss: 1.2088, Base Lr: 2.42e-06
+2026-12-23 14:19:50,683 TAN-PR.train INFO: Epoch 43 done. Time per batch: 0.298[s] Speed: 214.9[samples/s]
+2026-12-23 14:19:52,272 TAN-PR.train INFO: Evaluating test at epoch 43
+2026-12-23 14:20:44,878 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:22:27,285 TAN-PR.train INFO: ==> Statistics for epoch [44]: 3692 image clusters
+2026-12-23 14:22:46,623 TAN-PR.train INFO: Epoch[44] Iteration[100/542], loss: 4.7734, cdm_loss: 0.5813, chm_loss: 2.9254, itc_loss: 0.0631, dyn_loss: 1.2036, Base Lr: 2.18e-06
+2026-12-23 14:23:15,145 TAN-PR.train INFO: Epoch[44] Iteration[200/542], loss: 4.7851, cdm_loss: 0.5691, chm_loss: 2.9504, itc_loss: 0.0596, dyn_loss: 1.2061, Base Lr: 2.18e-06
+2026-12-23 14:23:43,255 TAN-PR.train INFO: Epoch[44] Iteration[300/542], loss: 4.7862, cdm_loss: 0.5680, chm_loss: 2.9540, itc_loss: 0.0592, dyn_loss: 1.2050, Base Lr: 2.18e-06
+2026-12-23 14:24:11,616 TAN-PR.train INFO: Epoch[44] Iteration[400/542], loss: 4.8201, cdm_loss: 0.5875, chm_loss: 2.9672, itc_loss: 0.0601, dyn_loss: 1.2052, Base Lr: 2.18e-06
+2026-12-23 14:24:39,736 TAN-PR.train INFO: Epoch[44] Iteration[500/542], loss: 4.8454, cdm_loss: 0.5982, chm_loss: 2.9793, itc_loss: 0.0622, dyn_loss: 1.2057, Base Lr: 2.18e-06
+2026-12-23 14:24:51,690 TAN-PR.train INFO: Epoch 44 done. Time per batch: 0.266[s] Speed: 240.2[samples/s]
+2026-12-23 14:24:56,427 TAN-PR.train INFO: Evaluating test at epoch 44
+2026-12-23 14:25:48,577 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.886 | 82.275 | 87.203 | 40.986 | 8.416 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:27:35,821 TAN-PR.train INFO: ==> Statistics for epoch [45]: 3686 image clusters
+2026-12-23 14:28:05,480 TAN-PR.train INFO: Epoch[45] Iteration[100/542], loss: 4.7852, cdm_loss: 0.5500, chm_loss: 2.9688, itc_loss: 0.0637, dyn_loss: 1.2028, Base Lr: 1.95e-06
+2026-12-23 14:28:33,950 TAN-PR.train INFO: Epoch[45] Iteration[200/542], loss: 4.7165, cdm_loss: 0.5338, chm_loss: 2.9180, itc_loss: 0.0627, dyn_loss: 1.2020, Base Lr: 1.95e-06
+2026-12-23 14:29:02,017 TAN-PR.train INFO: Epoch[45] Iteration[300/542], loss: 4.7314, cdm_loss: 0.5353, chm_loss: 2.9293, itc_loss: 0.0618, dyn_loss: 1.2050, Base Lr: 1.95e-06
+2026-12-23 14:29:21,496 TAN-PR.train INFO: Epoch[45] Iteration[400/542], loss: 4.7573, cdm_loss: 0.5572, chm_loss: 2.9323, itc_loss: 0.0634, dyn_loss: 1.2043, Base Lr: 1.95e-06
+2026-12-23 14:29:36,290 TAN-PR.train INFO: Epoch[45] Iteration[500/542], loss: 4.7589, cdm_loss: 0.5622, chm_loss: 2.9274, itc_loss: 0.0637, dyn_loss: 1.2056, Base Lr: 1.95e-06
+2026-12-23 14:29:43,965 TAN-PR.train INFO: Epoch 45 done. Time per batch: 0.236[s] Speed: 270.7[samples/s]
+2026-12-23 14:29:45,100 TAN-PR.train INFO: Evaluating test at epoch 45
+2026-12-23 14:30:26,344 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.891 | 82.250 | 87.112 | 40.984 | 8.394 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:32:15,283 TAN-PR.train INFO: ==> Statistics for epoch [46]: 3665 image clusters
+2026-12-23 14:32:31,735 TAN-PR.train INFO: Epoch[46] Iteration[100/542], loss: 4.5851, cdm_loss: 0.4901, chm_loss: 2.8457, itc_loss: 0.0521, dyn_loss: 1.1972, Base Lr: 1.73e-06
+2026-12-23 14:32:48,015 TAN-PR.train INFO: Epoch[46] Iteration[200/542], loss: 4.7226, cdm_loss: 0.5517, chm_loss: 2.9131, itc_loss: 0.0604, dyn_loss: 1.1975, Base Lr: 1.73e-06
+2026-12-23 14:33:04,829 TAN-PR.train INFO: Epoch[46] Iteration[300/542], loss: 4.7558, cdm_loss: 0.5647, chm_loss: 2.9274, itc_loss: 0.0618, dyn_loss: 1.2020, Base Lr: 1.73e-06
+2026-12-23 14:33:21,529 TAN-PR.train INFO: Epoch[46] Iteration[400/542], loss: 4.7832, cdm_loss: 0.5792, chm_loss: 2.9365, itc_loss: 0.0643, dyn_loss: 1.2032, Base Lr: 1.73e-06
+2026-12-23 14:33:38,291 TAN-PR.train INFO: Epoch[46] Iteration[500/542], loss: 4.8088, cdm_loss: 0.5846, chm_loss: 2.9558, itc_loss: 0.0651, dyn_loss: 1.2033, Base Lr: 1.73e-06
+2026-12-23 14:33:45,431 TAN-PR.train INFO: Epoch 46 done. Time per batch: 0.166[s] Speed: 384.8[samples/s]
+2026-12-23 14:33:46,892 TAN-PR.train INFO: Evaluating test at epoch 46
+2026-12-23 14:34:27,934 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.881 | 82.225 | 87.273 | 41.053 | 8.420 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:36:27,854 TAN-PR.train INFO: ==> Statistics for epoch [47]: 3671 image clusters
+2026-12-23 14:36:59,625 TAN-PR.train INFO: Epoch[47] Iteration[100/542], loss: 4.5239, cdm_loss: 0.5085, chm_loss: 2.7403, itc_loss: 0.0597, dyn_loss: 1.2153, Base Lr: 1.52e-06
+2026-12-23 14:37:28,976 TAN-PR.train INFO: Epoch[47] Iteration[200/542], loss: 4.5406, cdm_loss: 0.5116, chm_loss: 2.7665, itc_loss: 0.0572, dyn_loss: 1.2052, Base Lr: 1.52e-06
+2026-12-23 14:37:58,353 TAN-PR.train INFO: Epoch[47] Iteration[300/542], loss: 4.6150, cdm_loss: 0.5298, chm_loss: 2.8168, itc_loss: 0.0614, dyn_loss: 1.2069, Base Lr: 1.52e-06
+2026-12-23 14:38:27,637 TAN-PR.train INFO: Epoch[47] Iteration[400/542], loss: 4.6398, cdm_loss: 0.5309, chm_loss: 2.8415, itc_loss: 0.0600, dyn_loss: 1.2074, Base Lr: 1.52e-06
+2026-12-23 14:38:57,065 TAN-PR.train INFO: Epoch[47] Iteration[500/542], loss: 4.6574, cdm_loss: 0.5362, chm_loss: 2.8527, itc_loss: 0.0610, dyn_loss: 1.2076, Base Lr: 1.52e-06
+2026-12-23 14:39:09,526 TAN-PR.train INFO: Epoch 47 done. Time per batch: 0.298[s] Speed: 214.6[samples/s]
+2026-12-23 14:39:10,901 TAN-PR.train INFO: Evaluating test at epoch 47
+2026-12-23 14:40:03,568 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.785 | 82.331 | 87.188 | 40.944 | 8.316 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:43:45,400 TAN-PR.train INFO: ==> Statistics for epoch [48]: 3682 image clusters
+2026-12-23 14:44:17,046 TAN-PR.train INFO: Epoch[48] Iteration[100/542], loss: 4.7469, cdm_loss: 0.5609, chm_loss: 2.9283, itc_loss: 0.0622, dyn_loss: 1.1955, Base Lr: 1.32e-06
+2026-12-23 14:44:46,920 TAN-PR.train INFO: Epoch[48] Iteration[200/542], loss: 4.6735, cdm_loss: 0.5536, chm_loss: 2.8596, itc_loss: 0.0616, dyn_loss: 1.1987, Base Lr: 1.32e-06
+2026-12-23 14:45:16,879 TAN-PR.train INFO: Epoch[48] Iteration[300/542], loss: 4.6857, cdm_loss: 0.5449, chm_loss: 2.8771, itc_loss: 0.0627, dyn_loss: 1.2010, Base Lr: 1.32e-06
+2026-12-23 14:45:46,876 TAN-PR.train INFO: Epoch[48] Iteration[400/542], loss: 4.6932, cdm_loss: 0.5596, chm_loss: 2.8675, itc_loss: 0.0636, dyn_loss: 1.2025, Base Lr: 1.32e-06
+2026-12-23 14:46:16,807 TAN-PR.train INFO: Epoch[48] Iteration[500/542], loss: 4.7145, cdm_loss: 0.5645, chm_loss: 2.8854, itc_loss: 0.0639, dyn_loss: 1.2008, Base Lr: 1.32e-06
+2026-12-23 14:46:29,440 TAN-PR.train INFO: Epoch 48 done. Time per batch: 0.303[s] Speed: 211.5[samples/s]
+2026-12-23 14:46:30,710 TAN-PR.train INFO: Evaluating test at epoch 48
+2026-12-23 14:47:24,959 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.831 | 82.290 | 87.157 | 41.077 | 8.442 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:49:34,298 TAN-PR.train INFO: ==> Statistics for epoch [49]: 3661 image clusters
+2026-12-23 14:50:12,633 TAN-PR.train INFO: Epoch[49] Iteration[100/542], loss: 4.5657, cdm_loss: 0.4817, chm_loss: 2.8156, itc_loss: 0.0567, dyn_loss: 1.2117, Base Lr: 1.13e-06
+2026-12-23 14:50:42,724 TAN-PR.train INFO: Epoch[49] Iteration[200/542], loss: 4.6696, cdm_loss: 0.5227, chm_loss: 2.8777, itc_loss: 0.0569, dyn_loss: 1.2122, Base Lr: 1.13e-06
+2026-12-23 14:51:12,540 TAN-PR.train INFO: Epoch[49] Iteration[300/542], loss: 4.6326, cdm_loss: 0.5048, chm_loss: 2.8594, itc_loss: 0.0560, dyn_loss: 1.2124, Base Lr: 1.13e-06
+2026-12-23 14:51:42,385 TAN-PR.train INFO: Epoch[49] Iteration[400/542], loss: 4.6157, cdm_loss: 0.5001, chm_loss: 2.8458, itc_loss: 0.0568, dyn_loss: 1.2130, Base Lr: 1.13e-06
+2026-12-23 14:52:12,254 TAN-PR.train INFO: Epoch[49] Iteration[500/542], loss: 4.6555, cdm_loss: 0.5244, chm_loss: 2.8602, itc_loss: 0.0601, dyn_loss: 1.2107, Base Lr: 1.13e-06
+2026-12-23 14:52:24,906 TAN-PR.train INFO: Epoch 49 done. Time per batch: 0.315[s] Speed: 203.3[samples/s]
+2026-12-23 14:52:26,748 TAN-PR.train INFO: Evaluating test at epoch 49
+2026-12-23 14:53:19,561 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.876 | 82.366 | 87.112 | 40.997 | 8.362 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 14:57:28,992 TAN-PR.train INFO: ==> Statistics for epoch [50]: 3645 image clusters
+2026-12-23 14:58:00,805 TAN-PR.train INFO: Epoch[50] Iteration[100/542], loss: 4.7352, cdm_loss: 0.5549, chm_loss: 2.9064, itc_loss: 0.0652, dyn_loss: 1.2087, Base Lr: 9.55e-07
+2026-12-23 14:58:27,290 TAN-PR.train INFO: Epoch[50] Iteration[200/542], loss: 4.7349, cdm_loss: 0.5658, chm_loss: 2.8970, itc_loss: 0.0650, dyn_loss: 1.2072, Base Lr: 9.55e-07
+2026-12-23 14:58:42,020 TAN-PR.train INFO: Epoch[50] Iteration[300/542], loss: 4.6878, cdm_loss: 0.5442, chm_loss: 2.8719, itc_loss: 0.0620, dyn_loss: 1.2098, Base Lr: 9.55e-07
+2026-12-23 14:58:57,114 TAN-PR.train INFO: Epoch[50] Iteration[400/542], loss: 4.6830, cdm_loss: 0.5521, chm_loss: 2.8566, itc_loss: 0.0640, dyn_loss: 1.2102, Base Lr: 9.55e-07
+2026-12-23 14:59:14,458 TAN-PR.train INFO: Epoch[50] Iteration[500/542], loss: 4.6400, cdm_loss: 0.5358, chm_loss: 2.8341, itc_loss: 0.0603, dyn_loss: 1.2098, Base Lr: 9.55e-07
+2026-12-23 14:59:21,759 TAN-PR.train INFO: Epoch 50 done. Time per batch: 0.208[s] Speed: 307.6[samples/s]
+2026-12-23 14:59:24,707 TAN-PR.train INFO: Evaluating test at epoch 50
+2026-12-23 15:00:06,991 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.881 | 82.366 | 87.183 | 41.015 | 8.372 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 15:02:26,751 TAN-PR.train INFO: ==> Statistics for epoch [51]: 3644 image clusters
+2026-12-23 15:02:46,082 TAN-PR.train INFO: Epoch[51] Iteration[100/542], loss: 4.5257, cdm_loss: 0.4934, chm_loss: 2.7784, itc_loss: 0.0523, dyn_loss: 1.2017, Base Lr: 7.94e-07
+2026-12-23 15:03:05,331 TAN-PR.train INFO: Epoch[51] Iteration[200/542], loss: 4.5620, cdm_loss: 0.5119, chm_loss: 2.7878, itc_loss: 0.0562, dyn_loss: 1.2061, Base Lr: 7.94e-07
+2026-12-23 15:03:26,900 TAN-PR.train INFO: Epoch[51] Iteration[300/542], loss: 4.6204, cdm_loss: 0.5353, chm_loss: 2.8157, itc_loss: 0.0599, dyn_loss: 1.2094, Base Lr: 7.94e-07
+2026-12-23 15:03:45,842 TAN-PR.train INFO: Epoch[51] Iteration[400/542], loss: 4.6187, cdm_loss: 0.5382, chm_loss: 2.8143, itc_loss: 0.0590, dyn_loss: 1.2071, Base Lr: 7.94e-07
+2026-12-23 15:04:04,351 TAN-PR.train INFO: Epoch[51] Iteration[500/542], loss: 4.6411, cdm_loss: 0.5464, chm_loss: 2.8269, itc_loss: 0.0612, dyn_loss: 1.2065, Base Lr: 7.94e-07
+2026-12-23 15:04:12,294 TAN-PR.train INFO: Epoch 51 done. Time per batch: 0.195[s] Speed: 328.7[samples/s]
+2026-12-23 15:04:14,603 TAN-PR.train INFO: Evaluating test at epoch 51
+2026-12-23 15:04:57,542 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.841 | 82.366 | 87.147 | 41.042 | 8.411 |
+| best (epoch 43) | 68.062 | 82.124 | 87.097 | 40.965 | 8.352 |
++-----------------+--------+--------+--------+--------+-------+
+
+=== Resume at epoch 52. DYN selection now excludes repeated token IDs within each caption. See resume_code.patch. Best rows below refer to epochs 52-60 only. ===
+2026-12-23 15:26:19,922 TAN-PR INFO: Using 1 GPUs
+2026-12-23 15:26:19,923 TAN-PR INFO: Namespace(local_rank=0
+ name='TAN-PR-legacy-stop_words-MLM'
+ output_dir='./logs/ICFG-PEDES/20261223_152619_TAN-PR-legacy-stop_words-MLM'
+ finetune='xxx/pretrain_model.pth'
+ log_period=100
+ eval_period=1
+ val_dataset='test'
+ resume=True
+ resume_ckpt_file='./logs/ICFG-PEDES/20261223_100713_TAN-PR-legacy-stop_words-MLM/last.pth'
+ pretrain_choice='ViT-B/16'
+ temperature=0.02
+ img_aug=True
+ embed_dim=512
+ e_l=20
+ margin=0.3
+ cmt_depth=4
+ masked_token_rate=0.8
+ masked_token_unchanged_rate=0.1
+ lr_factor=5.0
+ MLM=True
+ loss_names='itc+cdm+chm+dyn'
+ dyn_mode='legacy'
+ dyn_clean_caption=False
+ dyn_filter='stop_words'
+ dyn_vocab_size=49408
+ dyn_objective='fusion'
+ dyn_weight=0.333333
+ dyn_global_weight=1.0
+ dyn_local_weight=0.5
+ id_loss_weight=1.0
+ img_size=(384
+ 128)
+ stride_size=16
+ text_length=77
+ vocab_size=49408
+ optimizer='Adam'
+ lr=1e-05
+ bias_lr_factor=2.0
+ weight_decay=4e-05
+ weight_decay_bias=0.0
+ alpha=0.9
+ beta=0.999
+ num_epoch=60
+ milestones=(20
+ 50)
+ gamma=0.1
+ warmup_factor=0.1
+ warmup_epochs=5
+ warmup_method='linear'
+ lrscheduler='cosine'
+ target_lr=0
+ power=0.9
+ dataset_name='ICFG-PEDES'
+ visual_pair_filter=False
+ sampler='random'
+ num_instance=4
+ root_dir='xxx'
+ batch_size=64
+ test_batch_size=512
+ num_workers=8
+ training=True
+ distributed=False)
+2026-12-23 15:26:20,070 TAN-PR INFO: Code snapshot saved to ./logs/ICFG-PEDES/20261223_152619_TAN-PR-legacy-stop_words-MLM/code
+2026-12-23 15:26:20,921 TAN-PR.dataset INFO: => ICFG-PEDES Images and Captions are loaded
+2026-12-23 15:26:20,922 TAN-PR.dataset INFO: ICFGPEDES Dataset statistics:
+2026-12-23 15:26:20,922 TAN-PR.dataset INFO: 
++--------+------+--------+----------+
+| subset | ids  | images | captions |
++--------+------+--------+----------+
+| train  | 3102 | 34674  |  34674   |
+|  test  | 1000 | 19848  |  19848   |
+|  val   |  0   |   0    |    0     |
++--------+------+--------+----------+
+2026-12-23 15:26:21,014 TAN-PR.dataset INFO: using random sampler
+2026-12-23 15:26:21,151 TAN-PR INFO: Loading xxx/pretrain_model.pth
+2026-12-23 15:26:21,813 TAN-PR.model INFO: Load pretrained ViT-B/16 CLIP model with model config: {'embed_dim': 512, 'image_resolution': (384, 128), 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'context_length': 77, 'vocab_size': 49408, 'transformer_width': 512, 'transformer_heads': 8, 'transformer_layers': 12, 'stride_size': 16}
+2026-12-23 15:26:25,316 TAN-PR INFO: DYN output classes: 49408, CLIP vocabulary: 49408
+2026-12-23 15:26:25,323 TAN-PR INFO: Total params: 175M
+2026-12-23 15:26:28,929 TAN-PR.train INFO: start training
+2026-12-23 15:31:10,666 TAN-PR.train INFO: ==> Statistics for epoch [52]: 3658 image clusters
+2026-12-23 15:31:34,002 TAN-PR.train INFO: Epoch[52] Iteration[100/542], loss: 4.6408, cdm_loss: 0.5247, chm_loss: 2.8400, itc_loss: 0.0579, dyn_loss: 1.2182, Base Lr: 6.46e-07
+2026-12-23 15:31:49,873 TAN-PR.train INFO: Epoch[52] Iteration[200/542], loss: 4.6139, cdm_loss: 0.5347, chm_loss: 2.8007, itc_loss: 0.0603, dyn_loss: 1.2182, Base Lr: 6.46e-07
+2026-12-23 15:32:05,262 TAN-PR.train INFO: Epoch[52] Iteration[300/542], loss: 4.6533, cdm_loss: 0.5511, chm_loss: 2.8257, itc_loss: 0.0609, dyn_loss: 1.2156, Base Lr: 6.46e-07
+2026-12-23 15:32:24,763 TAN-PR.train INFO: Epoch[52] Iteration[400/542], loss: 4.6733, cdm_loss: 0.5606, chm_loss: 2.8361, itc_loss: 0.0623, dyn_loss: 1.2143, Base Lr: 6.46e-07
+2026-12-23 15:32:40,010 TAN-PR.train INFO: Epoch[52] Iteration[500/542], loss: 4.7009, cdm_loss: 0.5635, chm_loss: 2.8601, itc_loss: 0.0618, dyn_loss: 1.2154, Base Lr: 6.46e-07
+2026-12-23 15:32:46,941 TAN-PR.train INFO: Epoch 52 done. Time per batch: 0.178[s] Speed: 360.3[samples/s]
+2026-12-23 15:33:09,455 TAN-PR.train INFO: Evaluating test at epoch 52
+2026-12-23 15:33:59,031 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.866 | 82.316 | 87.127 | 41.042 | 8.408 |
+| best (epoch 52) | 67.866 | 82.316 | 87.127 | 41.042 | 8.408 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 15:36:03,479 TAN-PR.train INFO: ==> Statistics for epoch [53]: 3659 image clusters
+2026-12-23 15:36:20,777 TAN-PR.train INFO: Epoch[53] Iteration[100/542], loss: 4.5985, cdm_loss: 0.5332, chm_loss: 2.7915, itc_loss: 0.0545, dyn_loss: 1.2193, Base Lr: 5.13e-07
+2026-12-23 15:36:36,219 TAN-PR.train INFO: Epoch[53] Iteration[200/542], loss: 4.6166, cdm_loss: 0.5412, chm_loss: 2.7961, itc_loss: 0.0605, dyn_loss: 1.2190, Base Lr: 5.13e-07
+2026-12-23 15:36:51,296 TAN-PR.train INFO: Epoch[53] Iteration[300/542], loss: 4.6293, cdm_loss: 0.5295, chm_loss: 2.8207, itc_loss: 0.0602, dyn_loss: 1.2188, Base Lr: 5.13e-07
+2026-12-23 15:37:06,643 TAN-PR.train INFO: Epoch[53] Iteration[400/542], loss: 4.6105, cdm_loss: 0.5234, chm_loss: 2.8115, itc_loss: 0.0583, dyn_loss: 1.2173, Base Lr: 5.13e-07
+2026-12-23 15:37:21,718 TAN-PR.train INFO: Epoch[53] Iteration[500/542], loss: 4.6515, cdm_loss: 0.5360, chm_loss: 2.8382, itc_loss: 0.0610, dyn_loss: 1.2163, Base Lr: 5.13e-07
+2026-12-23 15:37:28,090 TAN-PR.train INFO: Epoch 53 done. Time per batch: 0.156[s] Speed: 410.0[samples/s]
+2026-12-23 15:37:33,606 TAN-PR.train INFO: Evaluating test at epoch 53
+2026-12-23 15:38:18,357 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.871 | 82.341 | 87.107 | 41.023 | 8.378 |
+| best (epoch 53) | 67.871 | 82.341 | 87.107 | 41.023 | 8.378 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 15:40:17,575 TAN-PR.train INFO: ==> Statistics for epoch [54]: 3658 image clusters
+2026-12-23 15:40:34,898 TAN-PR.train INFO: Epoch[54] Iteration[100/542], loss: 4.4287, cdm_loss: 0.4324, chm_loss: 2.7296, itc_loss: 0.0474, dyn_loss: 1.2192, Base Lr: 3.94e-07
+2026-12-23 15:40:50,088 TAN-PR.train INFO: Epoch[54] Iteration[200/542], loss: 4.4341, cdm_loss: 0.4500, chm_loss: 2.7194, itc_loss: 0.0490, dyn_loss: 1.2156, Base Lr: 3.94e-07
+2026-12-23 15:41:05,193 TAN-PR.train INFO: Epoch[54] Iteration[300/542], loss: 4.5755, cdm_loss: 0.4976, chm_loss: 2.8067, itc_loss: 0.0573, dyn_loss: 1.2140, Base Lr: 3.94e-07
+2026-12-23 15:41:20,490 TAN-PR.train INFO: Epoch[54] Iteration[400/542], loss: 4.5535, cdm_loss: 0.4948, chm_loss: 2.7900, itc_loss: 0.0558, dyn_loss: 1.2129, Base Lr: 3.94e-07
+2026-12-23 15:41:35,702 TAN-PR.train INFO: Epoch[54] Iteration[500/542], loss: 4.5287, cdm_loss: 0.4926, chm_loss: 2.7658, itc_loss: 0.0562, dyn_loss: 1.2141, Base Lr: 3.94e-07
+2026-12-23 15:41:42,242 TAN-PR.train INFO: Epoch 54 done. Time per batch: 0.156[s] Speed: 409.7[samples/s]
+2026-12-23 15:41:45,862 TAN-PR.train INFO: Evaluating test at epoch 54
+2026-12-23 15:42:28,826 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.841 | 82.381 | 87.157 | 41.023 | 8.388 |
+| best (epoch 53) | 67.871 | 82.341 | 87.107 | 41.023 | 8.378 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 15:44:30,347 TAN-PR.train INFO: ==> Statistics for epoch [55]: 3656 image clusters
+2026-12-23 15:44:52,254 TAN-PR.train INFO: Epoch[55] Iteration[100/542], loss: 4.3761, cdm_loss: 0.4652, chm_loss: 2.6526, itc_loss: 0.0520, dyn_loss: 1.2063, Base Lr: 2.91e-07
+2026-12-23 15:45:13,132 TAN-PR.train INFO: Epoch[55] Iteration[200/542], loss: 4.5324, cdm_loss: 0.5105, chm_loss: 2.7531, itc_loss: 0.0589, dyn_loss: 1.2098, Base Lr: 2.91e-07
+2026-12-23 15:45:30,460 TAN-PR.train INFO: Epoch[55] Iteration[300/542], loss: 4.4734, cdm_loss: 0.4849, chm_loss: 2.7219, itc_loss: 0.0548, dyn_loss: 1.2118, Base Lr: 2.91e-07
+2026-12-23 15:45:47,663 TAN-PR.train INFO: Epoch[55] Iteration[400/542], loss: 4.5048, cdm_loss: 0.4968, chm_loss: 2.7405, itc_loss: 0.0562, dyn_loss: 1.2113, Base Lr: 2.91e-07
+2026-12-23 15:46:05,496 TAN-PR.train INFO: Epoch[55] Iteration[500/542], loss: 4.4904, cdm_loss: 0.4832, chm_loss: 2.7431, itc_loss: 0.0549, dyn_loss: 1.2092, Base Lr: 2.91e-07
+2026-12-23 15:46:12,657 TAN-PR.train INFO: Epoch 55 done. Time per batch: 0.189[s] Speed: 339.1[samples/s]
+2026-12-23 15:46:24,809 TAN-PR.train INFO: Evaluating test at epoch 55
+2026-12-23 15:47:13,717 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.861 | 82.290 | 87.162 | 41.029 | 8.391 |
+| best (epoch 53) | 67.871 | 82.341 | 87.107 | 41.023 | 8.378 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 15:49:21,829 TAN-PR.train INFO: ==> Statistics for epoch [56]: 3661 image clusters
+2026-12-23 15:49:40,048 TAN-PR.train INFO: Epoch[56] Iteration[100/542], loss: 4.3694, cdm_loss: 0.4655, chm_loss: 2.6337, itc_loss: 0.0548, dyn_loss: 1.2154, Base Lr: 2.03e-07
+2026-12-23 15:49:59,676 TAN-PR.train INFO: Epoch[56] Iteration[200/542], loss: 4.3111, cdm_loss: 0.4234, chm_loss: 2.6264, itc_loss: 0.0499, dyn_loss: 1.2114, Base Lr: 2.03e-07
+2026-12-23 15:50:14,800 TAN-PR.train INFO: Epoch[56] Iteration[300/542], loss: 4.3349, cdm_loss: 0.4346, chm_loss: 2.6423, itc_loss: 0.0492, dyn_loss: 1.2087, Base Lr: 2.03e-07
+2026-12-23 15:50:30,153 TAN-PR.train INFO: Epoch[56] Iteration[400/542], loss: 4.3276, cdm_loss: 0.4354, chm_loss: 2.6337, itc_loss: 0.0491, dyn_loss: 1.2094, Base Lr: 2.03e-07
+2026-12-23 15:50:45,322 TAN-PR.train INFO: Epoch[56] Iteration[500/542], loss: 4.3487, cdm_loss: 0.4437, chm_loss: 2.6433, itc_loss: 0.0508, dyn_loss: 1.2109, Base Lr: 2.03e-07
+2026-12-23 15:50:51,932 TAN-PR.train INFO: Epoch 56 done. Time per batch: 0.166[s] Speed: 385.0[samples/s]
+2026-12-23 15:50:55,982 TAN-PR.train INFO: Evaluating test at epoch 56
+2026-12-23 15:51:40,548 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.866 | 82.295 | 87.167 | 41.032 | 8.393 |
+| best (epoch 53) | 67.871 | 82.341 | 87.107 | 41.023 | 8.378 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 15:53:48,512 TAN-PR.train INFO: ==> Statistics for epoch [57]: 3662 image clusters
+2026-12-23 15:54:09,519 TAN-PR.train INFO: Epoch[57] Iteration[100/542], loss: 4.1180, cdm_loss: 0.4182, chm_loss: 2.4432, itc_loss: 0.0470, dyn_loss: 1.2096, Base Lr: 1.30e-07
+2026-12-23 15:54:24,971 TAN-PR.train INFO: Epoch[57] Iteration[200/542], loss: 4.1629, cdm_loss: 0.4137, chm_loss: 2.4908, itc_loss: 0.0469, dyn_loss: 1.2114, Base Lr: 1.30e-07
+2026-12-23 15:54:40,205 TAN-PR.train INFO: Epoch[57] Iteration[300/542], loss: 4.1911, cdm_loss: 0.4197, chm_loss: 2.5129, itc_loss: 0.0463, dyn_loss: 1.2123, Base Lr: 1.30e-07
+2026-12-23 15:54:59,430 TAN-PR.train INFO: Epoch[57] Iteration[400/542], loss: 4.2051, cdm_loss: 0.4085, chm_loss: 2.5394, itc_loss: 0.0444, dyn_loss: 1.2129, Base Lr: 1.30e-07
+2026-12-23 15:55:15,798 TAN-PR.train INFO: Epoch[57] Iteration[500/542], loss: 4.2351, cdm_loss: 0.4278, chm_loss: 2.5460, itc_loss: 0.0494, dyn_loss: 1.2119, Base Lr: 1.30e-07
+2026-12-23 15:55:22,315 TAN-PR.train INFO: Epoch 57 done. Time per batch: 0.173[s] Speed: 369.8[samples/s]
+2026-12-23 15:55:30,966 TAN-PR.train INFO: Evaluating test at epoch 57
+2026-12-23 15:56:16,696 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.856 | 82.295 | 87.162 | 41.034 | 8.395 |
+| best (epoch 53) | 67.871 | 82.341 | 87.107 | 41.023 | 8.378 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 15:58:23,522 TAN-PR.train INFO: ==> Statistics for epoch [58]: 3666 image clusters
+2026-12-23 15:58:41,520 TAN-PR.train INFO: Epoch[58] Iteration[100/542], loss: 4.3020, cdm_loss: 0.4308, chm_loss: 2.6050, itc_loss: 0.0427, dyn_loss: 1.2234, Base Lr: 7.32e-08
+2026-12-23 15:58:56,823 TAN-PR.train INFO: Epoch[58] Iteration[200/542], loss: 4.3707, cdm_loss: 0.4662, chm_loss: 2.6387, itc_loss: 0.0483, dyn_loss: 1.2176, Base Lr: 7.32e-08
+2026-12-23 15:59:12,174 TAN-PR.train INFO: Epoch[58] Iteration[300/542], loss: 4.3416, cdm_loss: 0.4672, chm_loss: 2.6080, itc_loss: 0.0509, dyn_loss: 1.2155, Base Lr: 7.32e-08
+2026-12-23 15:59:27,530 TAN-PR.train INFO: Epoch[58] Iteration[400/542], loss: 4.2660, cdm_loss: 0.4358, chm_loss: 2.5661, itc_loss: 0.0483, dyn_loss: 1.2157, Base Lr: 7.32e-08
+2026-12-23 15:59:42,724 TAN-PR.train INFO: Epoch[58] Iteration[500/542], loss: 4.2513, cdm_loss: 0.4270, chm_loss: 2.5615, itc_loss: 0.0481, dyn_loss: 1.2148, Base Lr: 7.32e-08
+2026-12-23 15:59:49,352 TAN-PR.train INFO: Epoch 58 done. Time per batch: 0.158[s] Speed: 404.2[samples/s]
+2026-12-23 15:59:54,567 TAN-PR.train INFO: Evaluating test at epoch 58
+2026-12-23 16:00:39,218 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.876 | 82.316 | 87.152 | 41.034 | 8.395 |
+| best (epoch 58) | 67.876 | 82.316 | 87.152 | 41.034 | 8.395 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 16:02:47,400 TAN-PR.train INFO: ==> Statistics for epoch [59]: 3665 image clusters
+2026-12-23 16:03:05,353 TAN-PR.train INFO: Epoch[59] Iteration[100/542], loss: 4.2697, cdm_loss: 0.4007, chm_loss: 2.6117, itc_loss: 0.0469, dyn_loss: 1.2105, Base Lr: 3.26e-08
+2026-12-23 16:03:20,658 TAN-PR.train INFO: Epoch[59] Iteration[200/542], loss: 4.3181, cdm_loss: 0.4210, chm_loss: 2.6389, itc_loss: 0.0493, dyn_loss: 1.2089, Base Lr: 3.26e-08
+2026-12-23 16:03:35,798 TAN-PR.train INFO: Epoch[59] Iteration[300/542], loss: 4.2878, cdm_loss: 0.4178, chm_loss: 2.6108, itc_loss: 0.0482, dyn_loss: 1.2110, Base Lr: 3.26e-08
+2026-12-23 16:03:51,163 TAN-PR.train INFO: Epoch[59] Iteration[400/542], loss: 4.2558, cdm_loss: 0.4102, chm_loss: 2.5883, itc_loss: 0.0465, dyn_loss: 1.2108, Base Lr: 3.26e-08
+2026-12-23 16:04:06,249 TAN-PR.train INFO: Epoch[59] Iteration[500/542], loss: 4.2519, cdm_loss: 0.4115, chm_loss: 2.5821, itc_loss: 0.0474, dyn_loss: 1.2110, Base Lr: 3.26e-08
+2026-12-23 16:04:12,842 TAN-PR.train INFO: Epoch 59 done. Time per batch: 0.158[s] Speed: 406.0[samples/s]
+2026-12-23 16:04:21,258 TAN-PR.train INFO: Evaluating test at epoch 59
+2026-12-23 16:05:06,809 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.876 | 82.295 | 87.157 | 41.035 | 8.395 |
+| best (epoch 58) | 67.876 | 82.316 | 87.152 | 41.034 | 8.395 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 16:07:04,602 TAN-PR.train INFO: ==> Statistics for epoch [60]: 3664 image clusters
+2026-12-23 16:07:22,305 TAN-PR.train INFO: Epoch[60] Iteration[100/542], loss: 4.1802, cdm_loss: 0.3536, chm_loss: 2.5788, itc_loss: 0.0381, dyn_loss: 1.2097, Base Lr: 8.15e-09
+2026-12-23 16:07:37,459 TAN-PR.train INFO: Epoch[60] Iteration[200/542], loss: 4.2630, cdm_loss: 0.4137, chm_loss: 2.5946, itc_loss: 0.0462, dyn_loss: 1.2085, Base Lr: 8.15e-09
+2026-12-23 16:07:52,548 TAN-PR.train INFO: Epoch[60] Iteration[300/542], loss: 4.2090, cdm_loss: 0.3949, chm_loss: 2.5597, itc_loss: 0.0452, dyn_loss: 1.2092, Base Lr: 8.15e-09
+2026-12-23 16:08:07,818 TAN-PR.train INFO: Epoch[60] Iteration[400/542], loss: 4.1812, cdm_loss: 0.3812, chm_loss: 2.5441, itc_loss: 0.0440, dyn_loss: 1.2119, Base Lr: 8.15e-09
+2026-12-23 16:08:23,203 TAN-PR.train INFO: Epoch[60] Iteration[500/542], loss: 4.1664, cdm_loss: 0.3808, chm_loss: 2.5300, itc_loss: 0.0439, dyn_loss: 1.2118, Base Lr: 8.15e-09
+2026-12-23 16:08:29,672 TAN-PR.train INFO: Epoch 60 done. Time per batch: 0.157[s] Speed: 407.8[samples/s]
+2026-12-23 16:08:35,095 TAN-PR.train INFO: Evaluating test at epoch 60
+2026-12-23 16:09:21,038 TAN-PR.eval INFO: 
++-----------------+--------+--------+--------+--------+-------+
+|       task      |   R1   |   R5   |  R10   |  mAP   |  mINP |
++-----------------+--------+--------+--------+--------+-------+
+|       t2i       | 67.861 | 82.295 | 87.142 | 41.034 | 8.396 |
+| best (epoch 58) | 67.876 | 82.316 | 87.152 | 41.034 | 8.395 |
++-----------------+--------+--------+--------+--------+-------+
+2026-12-23 16:09:21,079 TAN-PR.train INFO: best R1: 67.876 at epoch 58
+
+=== Overall results for epochs 1-60 ===
+best R1: 68.062 at epoch 43
