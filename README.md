@@ -119,7 +119,7 @@ MLLM4Text-ReID scores use the IRRA fine-tuning setting (1.0M images) from [Table
   </tbody>
 </table>
 
-[Model & log for CUHK-PEDES](./logs/CUHK-PEDES/20261222_165005_TAN-legacy-stop_words-MLM/)
+[Model & log for CUHK-PEDES](./logs/CUHK-PEDES/20261222_165005_TAN/)
 
 ### ICFG-PEDES
 
@@ -141,7 +141,7 @@ MLLM4Text-ReID scores use the IRRA fine-tuning setting (1.0M images) from [Table
   </tbody>
 </table>
 
-[Model & log for ICFG-PEDES](./logs/ICFG-PEDES/20261223_100713_TAN-legacy-stop_words-MLM/)
+[Model & log for ICFG-PEDES](./logs/ICFG-PEDES/20261223_100713_TAN/)
 
 ## Acknowledgments
 
